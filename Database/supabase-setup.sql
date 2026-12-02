@@ -88,3 +88,9 @@ create policy "prenotazioni: admin gestisce" on bookings for all using (is_admin
 -- (estemilena0101@gmail.com, estemilena0101+admin2@gmail.com, estemilena0101+admin3@gmail.com)
 -- update profiles set role = 'admin'
 -- where email in ('estemilena0101@gmail.com','estemilena0101+admin2@gmail.com','estemilena0101+admin3@gmail.com');
+
+-- PRENOTAZIONI SENZA ACCOUNT (aggiunto il 25/11/2026, già applicato al database online)
+create policy "bookings: insert ospite" on public.bookings for insert to anon
+  with check (stato = 'in attesa' and user_id is null
+              and length(trim(nome)) between 2 and 80 and length(trim(tel)) between 6 and 25
+              and data >= current_date);

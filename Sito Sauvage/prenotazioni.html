@@ -1,49 +1,58 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prenotazioni – Estè Centro Estetico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 .book{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start}
 .step{background:#fff;border:1px solid var(--rosa-chiaro);border-radius:var(--r);padding:34px;box-shadow:0 10px 40px rgba(214,25,110,.08);margin-bottom:26px}
 .step h3{display:flex;align-items:center;gap:14px;font-size:1.5rem;margin-bottom:22px}
-.num{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(214,25,110,.35);flex:none}
+.num{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;font-family:'Jost',sans-serif;font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(214,25,110,.35);flex:none}
 .step.done .num{background:#2bb673}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;max-height:420px;overflow-y:auto;padding:6px}
 .svc{position:relative;text-align:left;background:var(--cipria);border:2px solid transparent;border-radius:18px;padding:16px 18px;cursor:pointer;font-family:inherit;color:var(--testo);transition:.25s}
 .svc:hover{border-color:var(--rosa);transform:translateY(-3px)}
 .svc.sel{background:#fff;border-color:var(--fucsia);box-shadow:0 10px 28px rgba(214,25,110,.22)}
 .svc.sel::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
-.svc b{display:block;font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--prugna);padding-right:26px}
-.svc small{color:#9a6b86}
+.svc b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--prugna);padding-right:26px}
+.svc small{color:#9a8170}
 .svc span{display:block;margin-top:6px;font-weight:700;color:var(--fucsia)}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
 .slot{padding:11px 0;border-radius:50px;border:2px solid var(--rosa-chiaro);background:#fff;font-family:inherit;font-weight:500;color:var(--prugna);cursor:pointer;transition:.25s}
 .slot:hover{border-color:var(--fucsia)}
 .slot.sel{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(214,25,110,.3)}
-.hint{font-size:.88rem;color:#9a6b86;margin-top:12px}
+.hint{font-size:.88rem;color:#9a8170;margin-top:12px}
 .summary{position:sticky;top:96px;background:var(--grad);color:#fff;border-radius:var(--r);padding:34px;box-shadow:var(--ombra)}
 .summary h3{color:#fff;font-size:1.6rem;margin-bottom:18px}
 .sum-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:.95rem}
 .sum-row span:first-child{opacity:.85}
 .sum-row b{text-align:right}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 24px;font-size:1.1rem}
-.total b{font-family:'Playfair Display',serif;font-size:2.2rem}
+.total b{font-family:'Cormorant Garamond',serif;font-size:2.2rem}
 .summary .btn{background:#fff;color:var(--fucsia)!important;width:100%;box-shadow:0 10px 28px rgba(0,0,0,.2)}
 .summary .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .summary .note{font-size:.8rem;opacity:.85;margin-top:12px;text-align:center}
+.datebox{position:relative}
+.datebox #dataTxt{padding-right:56px;font-weight:500;letter-spacing:.5px}
+.datebox #dataTxt[readonly]{cursor:pointer}
+.datebox #dataTxt.bad{border-color:#d4385f}
+.datebox .cal-ico{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:2;background:none;border:0;font-size:1.25rem;cursor:pointer;padding:6px 8px;border-radius:10px}
+.datebox .cal-ico:hover{background:var(--rosa-chiaro)}
+.datebox #data{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.datebox.native #data{position:static;opacity:1;pointer-events:auto}
+.datebox.native #dataTxt,.datebox.native .cal-ico{display:none}
 @media(max-width:900px){.book{grid-template-columns:1fr}.summary{position:static}.step{padding:24px 18px}}
 </style>
 </head>
-<body>
+<body class="light">
 
 <div class="page-head">
   <div class="container">
-    <span class="tag" style="background:#fff">Prenotazioni</span>
+    <span class="tag">Prenotazioni</span>
     <h1>Prenota il tuo <em>momento</em></h1>
     <p>Scegli il trattamento, il giorno e l'orario: bastano tre passaggi.</p>
   </div>
@@ -62,7 +71,13 @@
 
         <div class="step" id="s2">
           <h3><span class="num">2</span>Data e orario</h3>
-          <div class="field"><label>Giorno</label><input type="date" id="data" name="data" required></div>
+          <div class="field"><label for="dataTxt">Giorno</label>
+            <div class="datebox">
+              <input type="text" id="dataTxt" inputmode="numeric" maxlength="10" placeholder="gg/mm/aaaa" autocomplete="off">
+              <button type="button" class="cal-ico" id="calBtn" aria-label="Apri il calendario">📅</button>
+              <input type="date" id="data" name="data" tabindex="-1" aria-hidden="true">
+            </div>
+          </div>
           <label>Orario</label>
           <div class="slots" id="slots"></div>
           <p class="hint" id="hint">Domenica il centro è chiuso. Sabato orario ridotto fino alle 17:00.</p>
@@ -97,6 +112,7 @@
       <div class="big">💖</div>
       <h3>Grazie <span id="okName"></span>!</h3>
       <p id="okMsg">Abbiamo ricevuto la tua richiesta. Ti contatteremo presto per confermare.</p>
+      <a id="gcal" class="btn outline" target="_blank" rel="noopener" style="margin-top:20px">📅 Aggiungi a Google Calendar</a>
       <a href="index.html" class="btn" style="margin-top:20px">Torna alla home</a>
     </div>
   </div>
@@ -177,7 +193,40 @@ function update(){
   $('go').disabled=!ready;
   $('note').textContent=ready?'Ti confermeremo l\'appuntamento al più presto':'Completa tutti i passaggi per confermare';
 }
-$('data').addEventListener('change',()=>{drawSlots();update()});
+// giorno mostrato sempre come gg/mm/aaaa (il campo data del browser segue la lingua del dispositivo)
+// da PC si può scrivere la data a tastiera; da telefono si sceglie solo dal calendario
+const ddmm=v=>v?v.split('-').reverse().join('/'):'';
+const box=$('data').closest('.datebox'),txt=$('dataTxt');
+const touch=matchMedia('(pointer:coarse)').matches;
+const openCal=()=>{try{$('data').showPicker()}catch(e){box.classList.add('native');$('data').focus()}};
+if(typeof $('data').showPicker!=='function'&&touch)box.classList.add('native');
+if(touch){txt.readOnly=true;txt.addEventListener('click',openCal)}
+$('calBtn').addEventListener('click',openCal);
+$('data').addEventListener('change',()=>{txt.value=ddmm($('data').value);txt.classList.remove('bad');drawSlots();update()});
+// scrittura: aggiunge da sola le barre (gg/mm/aaaa) e accetta anche l'anno a 2 cifre
+txt.addEventListener('input',e=>{
+  if(e.inputType&&e.inputType.startsWith('delete'))return;
+  const d=txt.value.replace(/\D/g,'').slice(0,8);
+  txt.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;
+  if(d.length===8)readTyped();
+});
+function readTyped(){
+  const v=txt.value.trim();
+  if(!v){$('data').value='';txt.classList.remove('bad');drawSlots();update();return}
+  const m=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/);
+  let iso='';
+  if(m){
+    const g=+m[1],me=+m[2],a=m[3].length===2?2000+ +m[3]:+m[3];
+    const dt=new Date(a,me-1,g);
+    if(dt.getFullYear()===a&&dt.getMonth()===me-1&&dt.getDate()===g)iso=a+'-'+String(me).padStart(2,'0')+'-'+String(g).padStart(2,'0');
+  }
+  if(!iso){txt.classList.add('bad');$('hint').textContent='Data non valida: scrivila come gg/mm/aaaa (es. 05/12/2026).';return}
+  if($('data').min&&iso<$('data').min){txt.classList.add('bad');$('hint').textContent='Questa data è già passata: scegline una da oggi in poi.';return}
+  txt.classList.remove('bad');txt.value=ddmm(iso);
+  if($('data').value!==iso){$('data').value=iso;drawSlots();update()}
+}
+txt.addEventListener('change',readTyped);
+txt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();readTyped()}});
 drawCats();
 
 // servizio preselezionato dalla pagina Servizi
@@ -186,14 +235,16 @@ const pre=SERVIZI.find(s=>s.id===q);if(pre)sel=[pre];
 drawSvc();drawSlots();update();
 if(sel.length){cat=sel[0].cat;drawCats();drawSvc();setTimeout(()=>$('s2').scrollIntoView({behavior:'smooth',block:'center'}),400)}
 
-// cliente loggata: dati precompilati; altrimenti invito ad accedere
+// account facoltativo: se sei connessa/o i dati si compilano da soli
 const f0=$('bookForm');
 DB.me().then(me=>{
-if(me&&me.role==='cliente'){
+if(!me){
+  $('s3').querySelector('h3').insertAdjacentHTML('afterend',`<p class="hint" style="margin:-8px 0 18px">Hai un account? <a href="account.html?next=prenota" style="color:var(--fucsia)">Accedi</a> per ritrovare le tue prenotazioni. Altrimenti compila pure i dati qui sotto.</p>`);
+  return;
+}
+if(me.role==='cliente'){
   f0.nome.value=me.name;f0.tel.value=me.tel||'';f0.email.value=me.email||'';
   $('s3').querySelector('h3').insertAdjacentHTML('afterend',`<p class="hint" style="margin:-8px 0 18px">Prenoti come <b>${DB.esc(me.name)}</b> · <a href="account.html" style="color:var(--fucsia)">il tuo account</a></p>`);
-}else{
-  $('s3').querySelector('h3').insertAdjacentHTML('afterend','<p class="hint" style="margin:-8px 0 18px">Hai già un account? <a href="account.html?next=prenota" style="color:var(--fucsia);font-weight:600">Accedi o registrati</a> per compilare i dati in automatico e ritrovare le tue prenotazioni. Puoi anche prenotare senza account.</p>');
 }
 });
 
@@ -217,9 +268,11 @@ $('bookForm').addEventListener('submit',async e=>{
   if(r.error){btn.textContent='Conferma prenotazione';btn.disabled=false;$('note').textContent='Errore: '+r.error+'. Riprova.';return}
   $('okName').textContent=f.nome.value.trim();
   $('okMsg').textContent=`Richiesta ricevuta per ${sel.map(x=>x.nome).join(', ')} (totale € ${sel.reduce((a,x)=>a+x.prezzo,0)}), ${$('sDa').textContent} alle ${ora}. Ti contatteremo per confermare.`;
+  $('gcal').href=DB.gcalUrl({servizi:sel.map(x=>x.nome),data:$('data').value,ora,min:dur,prezzo:sel.reduce((a,x)=>a+x.prezzo,0),stato:'in attesa'});
   f.style.display='none';$('ok').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 });
 </script>
 </body>
 </html>
+

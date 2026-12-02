@@ -1,9 +1,9 @@
-const IG='https://www.instagram.com/estemelinaconforto/?hl=en';
+﻿const IG='https://www.instagram.com/estemelinaconforto/?hl=en';
 const FB='https://www.facebook.com/estemelinaconforto/?ref=NONE_xav_ig_profile_page_web#';
 const igSvg='<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.4-.4-2.6-1.4-3.6S18.4 3 17 2.9C15.5 2.8 8.500 2.800 7 2.900 5.600 3 4.400 3.300 3.400 4.300S2.100 6.600 2 8c-.1 1.500-.1 6.500 0 8 .1 1.400.4 2.600 1.400 3.600s2.200 1.300 3.600 1.400c1.500.1 8.500.1 10 0 1.400-.1 2.600-.4 3.600-1.400s1.300-2.200 1.400-3.600c.1-1.500.1-6.500-.1-8zm-2 10.900a2.900 2.900 0 0 1-1.600 1.600c-1.100.4-3.800.3-6.300.3s-5.200.1-6.300-.3a2.900 2.900 0 0 1-1.600-1.600c-.4-1.100-.3-3.800-.3-6.300s-.1-5.200.3-6.300A2.900 2.900 0 0 1 5.700 4.700c1.100-.4 3.800-.3 6.300-.3s5.200-.1 6.300.3a2.900 2.900 0 0 1 1.600 1.600c.4 1.100.3 3.800.3 6.300s.1 5.200-.3 6.300z"/></svg>';
 const fbSvg='<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 22 12z"/></svg>';
 
-const pages=[['index.html','Home'],['servizi.html','Servizi'],['chi-siamo.html','Chi siamo'],['contatti.html','Contatti']];
+const pages=[['index.html','Home'],['servizi.html','Servizi'],['dimagrimento.html','Dimagrimento'],['chi-siamo.html','Chi siamo'],['contatti.html','Contatti']];
 const cur=location.pathname.split('/').pop()||'index.html';
 
 document.body.insertAdjacentHTML('afterbegin',`
@@ -70,3 +70,16 @@ if(f){
     document.getElementById('okName').textContent=n;
   });
 }
+
+// Lightbox prima/dopo
+(function(){
+  const items=document.querySelectorAll('.ba-item[data-full]');
+  if(!items.length)return;
+  const lb=document.createElement('div');lb.className='lightbox';
+  lb.innerHTML='<button aria-label="Chiudi">×</button><img alt="">';
+  document.body.appendChild(lb);
+  const im=lb.querySelector('img');
+  items.forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;lb.classList.add('open')}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+})();

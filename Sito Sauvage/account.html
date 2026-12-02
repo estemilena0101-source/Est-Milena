@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il tuo account – Estè Centro Estetico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 .hidden{display:none!important}
@@ -13,32 +13,32 @@
 .acc-card{background:#fff;border:1px solid var(--rosa-chiaro);border-radius:var(--r);padding:38px;box-shadow:var(--ombra)}
 .acc-card .tabs{margin-bottom:28px}
 .err{color:#d6196e;font-size:.85rem;min-height:22px;margin-bottom:8px}
-.alt{text-align:center;font-size:.85rem;margin-top:22px;color:#9a6b86}
+.alt{text-align:center;font-size:.85rem;margin-top:22px;color:#9a8170}
 .alt a{color:var(--fucsia);font-weight:600}
 .me{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:start}
 .profile{background:var(--grad);color:#fff;border-radius:var(--r);padding:34px 28px;box-shadow:var(--ombra);text-align:center}
-.avatar{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--fucsia);font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.avatar{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--fucsia);font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .profile h3{color:#fff;font-size:1.5rem}
 .profile p{font-size:.88rem;opacity:.9;word-break:break-all}
 .profile .btn{background:#fff;color:var(--fucsia)!important;margin-top:16px;width:100%;box-shadow:none}
 .profile .out{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff!important}
 .mybk{background:#fff;border:1px solid var(--rosa-chiaro);border-radius:var(--r);padding:30px;box-shadow:0 10px 40px rgba(214,25,110,.08)}
 .bk{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--rosa-chiaro);border-radius:18px;background:var(--cipria);margin-bottom:12px;flex-wrap:wrap}
-.bk b{font-family:'Playfair Display',serif;color:var(--prugna);font-size:1.1rem}
-.bk small{display:block;color:#7b5a6d}
+.bk b{font-family:'Cormorant Garamond',serif;color:var(--prugna);font-size:1.1rem}
+.bk small{display:block;color:#76604f}
 .pill{display:inline-block;padding:3px 12px;border-radius:50px;font-size:.75rem;font-weight:600;margin-left:8px}
 .pill.attesa{background:#fff0c9;color:#9a6b00}.pill.confermata{background:#d7f5e5;color:#157a47}.pill.annullata{background:#ffe0e8;color:#b0123f}
 .mini{padding:8px 16px;border-radius:50px;border:2px solid var(--rosa-chiaro);background:#fff;font-family:inherit;font-weight:600;font-size:.8rem;cursor:pointer;color:#b0123f}
 .mini:hover{border-color:var(--fucsia)}
-.empty{text-align:center;padding:40px 10px;color:#9a6b86}
+.empty{text-align:center;padding:40px 10px;color:#9a8170}
 @media(max-width:800px){.me{grid-template-columns:1fr}.acc-card{padding:26px 20px}}
 </style>
 </head>
-<body>
+<body class="light">
 
 <div class="page-head">
   <div class="container">
-    <span class="tag" style="background:#fff">Area clienti</span>
+    <span class="tag">Area clienti</span>
     <h1>Il tuo <em>account</em></h1>
     <p>Accedi per prenotare più velocemente e seguire i tuoi appuntamenti.</p>
   </div>
@@ -59,7 +59,9 @@
           <div class="field"><label>Email o nome utente</label><input id="le" autocomplete="username" required></div>
           <div class="field"><label>Password</label><input type="password" id="lp" autocomplete="current-password" required></div>
           <div class="err" id="lerr"></div>
+          <button type="button" class="mini hidden" id="resend" style="margin-bottom:14px">📩 Reinvia la mail di conferma</button>
           <button class="btn" style="width:100%">Accedi</button>
+          <p style="text-align:center;margin-top:14px"><button type="button" id="forgot" style="border:0;background:none;color:var(--fucsia);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline">Password dimenticata?</button></p>
         </form>
 
         <form id="fReg" class="hidden">
@@ -77,6 +79,19 @@
       </div>
     </div>
 
+    <!-- NUOVA PASSWORD (si apre dal link ricevuto per mail) -->
+    <div class="acc hidden" id="rec">
+      <div class="acc-card">
+        <h3 style="margin-bottom:14px">Scegli una nuova password</h3>
+        <form id="fRec">
+          <div class="field"><label>Nuova password (min. 6 caratteri)</label><input type="password" id="np" minlength="6" autocomplete="new-password" required></div>
+          <div class="field"><label>Ripeti password</label><input type="password" id="np2" minlength="6" autocomplete="new-password" required></div>
+          <div class="err" id="nerr"></div>
+          <button class="btn" style="width:100%">Salva password</button>
+        </form>
+      </div>
+    </div>
+
     <!-- AREA PERSONALE -->
     <div class="me hidden" id="me">
       <div class="profile">
@@ -88,6 +103,15 @@
       </div>
       <div class="mybk">
         <h3 style="margin-bottom:18px">Le mie prenotazioni</h3>
+        <div id="cal" class="hidden" style="background:var(--cipria);border:1px dashed var(--rosa);border-radius:16px;padding:16px 20px;margin-bottom:18px">
+          <b>📆 Tieni Google Calendar sempre aggiornato</b>
+          <p style="font-size:.88rem;margin:6px 0 12px">Collega il tuo calendario una volta sola: le prenotazioni compaiono da sole e si aggiornano quando vengono confermate, annullate o cancellate (Google ricontrolla ogni qualche ora).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="mini ok2" id="calLink" target="_blank" rel="noopener">Collega a Google Calendar</a>
+            <button class="mini" id="calCopy" type="button">Copia link</button>
+          </div>
+          <p style="font-size:.78rem;margin-top:10px;color:#9a8170">Link personale: non condividerlo con altri, chi lo ha vede le tue prenotazioni.</p>
+        </div>
         <div id="list"></div>
       </div>
     </div>
@@ -95,6 +119,7 @@
   </div>
 </section>
 
+<script>window.__HASH=location.hash;</script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <script src="data.js"></script>
@@ -102,14 +127,22 @@
 <script>
 const $=id=>document.getElementById(id);
 
+const RECOVERY=new URLSearchParams((window.__HASH||'').replace(/^#/,'')).get('type')==='recovery';
 async function view(){
   const me=await DB.me();
+  if(RECOVERY&&me){$('guest').classList.add('hidden');$('me').classList.add('hidden');$('rec').classList.remove('hidden');return}
   if(me&&me.role==='admin'){location.replace('admin.html');return}
   $('guest').classList.toggle('hidden',!!me);
   $('me').classList.toggle('hidden',!me);
   if(!me)return;
   $('av').textContent=me.name.trim()[0].toUpperCase();
   $('mn').textContent=me.name;$('mm').textContent=me.email;$('mt').textContent=me.tel||'';
+  DB.calendarFeed().then(u=>{
+    if(!u)return;
+    $('cal').classList.remove('hidden');
+    $('calLink').href='https://calendar.google.com/calendar/r?cid='+encodeURIComponent(u.replace(/^https?:/,'webcal:'));
+    $('calCopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('calCopy').textContent='Copiato ✓'}catch(e){prompt('Copia questo link e incollalo in Google Calendar → Altri calendari → Da URL:',u)}};
+  });
   const l=(await DB.listBookings()).sort((a,b)=>(b.data+b.ora).localeCompare(a.data+a.ora));
   if(!l.length){$('list').innerHTML='<div class="empty">🌸 Non hai ancora prenotazioni.</div>';return}
   $('list').innerHTML=l.map(b=>{
@@ -117,7 +150,7 @@ async function view(){
     const can=b.stato!=='annullata'&&b.data>=DB.today();
     return `<div class="bk"><div><b>${DB.fmtDate(b.data)} · ${b.ora}</b><span class="pill ${k}">${b.stato}</span>
       <small>${DB.esc((b.servizi||[]).join(', '))} · € ${b.prezzo}</small></div>
-      ${can?`<button class="mini" data-id="${b.id}">Annulla</button>`:''}</div>`}).join('');
+      ${can?`<span style="display:flex;gap:8px;flex-wrap:wrap"><a class="mini" target="_blank" rel="noopener" href="${DB.esc(DB.gcalUrl(b))}">📅 Google Calendar</a><button class="mini" data-id="${b.id}">Annulla</button></span>`:''}</div>`}).join('');
   $('list').querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
     if(!confirm('Vuoi annullare questa prenotazione?'))return;
     const r=await DB.setBookingStatus(b.dataset.id,'annullata');
@@ -131,23 +164,64 @@ document.querySelectorAll('.acc-card .tab').forEach(t=>t.onclick=()=>{
   ['fLogin','fReg'].forEach(f=>$(f).classList.toggle('hidden',f!==t.dataset.f));
 });
 
-const next=()=>new URLSearchParams(location.search).get('next')==='prenota'?'prenotazioni.html':'account.html';
+const next=()=>new URLSearchParams(location.search).get('next')==='prenota'?'prenotazioni.html':'index.html';
 
 $('fLogin').onsubmit=async e=>{
   e.preventDefault();
   const btn=e.target.querySelector('button');btn.disabled=true;
   const r=await DB.signIn($('le').value,$('lp').value);
   btn.disabled=false;
-  if(r.error){$('lerr').textContent=r.error;$('lp').value='';return}
+  if(r.error){$('lerr').style.color='';$('lerr').textContent=r.error;$('lp').value='';$('resend').classList.toggle('hidden',!r.unconfirmed);return}
   location.href=r.role==='admin'?'admin.html':next();
 };
+$('forgot').onclick=async()=>{
+  const v=$('le').value.trim();
+  if(!v){$('lerr').style.color='';$('lerr').textContent='Scrivi la tua email nel campo qui sopra, poi premi "Password dimenticata?".';return}
+  $('forgot').disabled=true;
+  const r=await DB.resetPassword(v);
+  $('forgot').disabled=false;
+  $('lerr').style.color=r.error?'':'#157a47';
+  $('lerr').textContent=r.error||'Se l\'indirizzo è registrato ti abbiamo scritto un link per scegliere una nuova password (controlla anche lo spam).';
+};
+$('fRec').onsubmit=async e=>{
+  e.preventDefault();
+  if($('np').value!==$('np2').value){$('nerr').textContent='Le password non coincidono';return}
+  const r=await DB.changePassword($('np').value);
+  if(r.error){$('nerr').textContent=r.error;return}
+  $('nerr').style.color='#157a47';$('nerr').textContent='Password aggiornata ✓ Ti porto al sito…';
+  setTimeout(()=>location.href='index.html',1200);
+};
+$('resend').onclick=async()=>{
+  const email=($('le').value||$('re').value).trim();
+  if(!email.includes('@')){$('lerr').textContent='Scrivi la tua email nel campo qui sopra e riprova.';return}
+  $('resend').disabled=true;
+  const r=await DB.resendConfirmation(email);
+  $('resend').disabled=false;
+  $('lerr').style.color=r.error?'':'#157a47';
+  $('lerr').textContent=r.error||'Mail inviata a '+email+'. Apri il link una sola volta e poi accedi.';
+};
+
+/* ritorno dal link di conferma: esito mostrato in chiaro */
+(()=>{
+  const p=new URLSearchParams((window.__HASH||'').replace(/^#/,''));
+  if(p.get('error')){
+    $('lerr').textContent='Il link è scaduto o è già stato usato. Se era per confermare l\'email prova ad accedere o reinvia la mail; se era per la password premi "Password dimenticata?" e ne ricevi uno nuovo.';
+    $('resend').classList.remove('hidden');
+  }else if(p.get('access_token')||p.get('type')==='signup'){
+    $('lerr').style.color='#157a47';$('lerr').textContent='Email confermata ✓ Ora puoi accedere.';
+  }
+})();
 $('fReg').onsubmit=async e=>{
   e.preventDefault();
   const btn=e.target.querySelector('button');btn.disabled=true;
   const r=await DB.signUp({nome:$('rn').value,tel:$('rt').value,email:$('re').value,password:$('rp').value});
   btn.disabled=false;
-  if(r.error){$('rerr').textContent=r.error;return}
-  if(r.needsConfirm){$('rerr').style.color='#157a47';$('rerr').textContent='Account creato! Controlla la tua email e conferma l\'indirizzo, poi accedi.';return}
+  if(r.error){
+    $('rerr').style.color='';$('rerr').textContent=r.error;
+    if(r.exists){$('le').value=$('re').value;document.querySelector('.acc-card .tab[data-f=fLogin]').click();$('lerr').textContent='Questa email è già registrata: accedi qui sotto.'}
+    return;
+  }
+  if(r.needsConfirm){$('rerr').style.color='#157a47';$('rerr').textContent='Account creato! Ti abbiamo scritto: apri il link nella mail (controlla anche lo spam), poi accedi. Se non arriva, dalla schermata Accedi puoi reinviarla.';return}
   location.href=next();
 };
 $('out').onclick=async()=>{await DB.signOut();location.reload()};
@@ -155,3 +229,4 @@ view();
 </script>
 </body>
 </html>
+

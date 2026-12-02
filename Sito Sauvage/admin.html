@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Gestionale – Estè</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 body{background:var(--cipria);min-height:100vh}
@@ -15,7 +15,7 @@ body{background:var(--cipria);min-height:100vh}
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--grad-soft);position:relative;overflow:hidden;padding:20px}
 .login-card{position:relative;z-index:2;background:#fff;border-radius:var(--r);padding:46px 40px;width:min(430px,100%);box-shadow:var(--ombra);text-align:center}
 .login-card .logo{font-size:2.6rem;display:inline-block;margin-bottom:6px}
-.login-card p{font-size:.9rem;margin-bottom:26px;color:#9a6b86}
+.login-card p{font-size:.9rem;margin-bottom:26px;color:#9a8170}
 .login-card .field{text-align:left}
 .err{color:#d6196e;font-size:.85rem;min-height:22px;margin-bottom:8px}
 /* topbar */
@@ -25,22 +25,22 @@ body{background:var(--cipria);min-height:100vh}
 .top .acts{display:flex;gap:10px;align-items:center}
 .wrap{padding:36px 0 80px}
 h2.t{font-size:2rem;margin-bottom:6px}
-.sub{color:#9a6b86;margin-bottom:28px}
+.sub{color:#9a8170;margin-bottom:28px}
 /* stats */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:30px}
 .kpi{background:#fff;border-radius:20px;padding:22px 24px;border:1px solid var(--rosa-chiaro);box-shadow:0 8px 28px rgba(214,25,110,.07)}
-.kpi small{color:#9a6b86;font-weight:500}
-.kpi b{display:block;font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--fucsia);line-height:1.2}
+.kpi small{color:#9a8170;font-weight:500}
+.kpi b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--fucsia);line-height:1.2}
 .kpi.stato b{font-size:1.3rem}
 /* panels */
 .panel{background:#fff;border-radius:var(--r);padding:32px;border:1px solid var(--rosa-chiaro);box-shadow:0 10px 40px rgba(214,25,110,.08)}
 .panel h3{font-size:1.5rem;margin-bottom:6px}
 .bk{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;padding:18px 20px;border:1px solid var(--rosa-chiaro);border-radius:18px;margin-bottom:12px;background:var(--cipria);transition:.25s}
 .bk:hover{border-color:var(--fucsia);background:#fff}
-.bk .when b{display:block;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--prugna)}
-.bk .when small{color:#9a6b86}
+.bk .when b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--prugna)}
+.bk .when small{color:#9a8170}
 .bk .who b{color:var(--prugna)}
-.bk .who small{display:block;color:#7b5a6d}
+.bk .who small{display:block;color:#76604f}
 .pill{display:inline-block;padding:3px 12px;border-radius:50px;font-size:.75rem;font-weight:600;margin-left:8px}
 .pill.attesa{background:#fff0c9;color:#9a6b00}
 .pill.confermata{background:#d7f5e5;color:#157a47}
@@ -50,40 +50,82 @@ h2.t{font-size:2rem;margin-bottom:6px}
 .mini.ok2{background:var(--grad);color:#fff;border-color:transparent}
 .mini.ko{color:#b0123f}
 .bk .ac{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.empty{text-align:center;padding:50px 10px;color:#9a6b86}
+.empty{text-align:center;padding:50px 10px;color:#9a8170}
 .empty .big{font-size:3rem}
 /* orari */
 .day{display:grid;grid-template-columns:140px 70px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rosa-chiaro)}
 .day:last-child{border:0}
-.day strong{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--prugna)}
+.day strong{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--prugna)}
 .rng{display:flex;gap:18px;flex-wrap:wrap}
 .rng div{display:flex;gap:6px;align-items:center}
 .rng input{width:auto;padding:9px 10px}
 .sw{position:relative;width:54px;height:30px}
 .sw input{opacity:0;width:0;height:0}
-.sw span{position:absolute;inset:0;background:#e6c9d8;border-radius:50px;cursor:pointer;transition:.3s}
+.sw span{position:absolute;inset:0;background:#e3d6c3;border-radius:50px;cursor:pointer;transition:.3s}
 .sw span::before{content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .sw input:checked+span{background:var(--grad)}
 .sw input:checked+span::before{transform:translateX(24px)}
-.closed-txt{color:#9a6b86;font-style:italic}
+.closed-txt{color:#9a8170;font-style:italic}
 /* ferie */
 .cl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--rosa-chiaro);border-radius:18px;margin-bottom:10px;background:var(--cipria)}
 .cl b{color:var(--prugna)}
-.cl small{display:block;color:#7b5a6d}
+.cl small{display:block;color:#76604f}
 .cl.past{opacity:.55}
 .warn{color:#b0123f;font-weight:600}
+.usr{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:16px 20px;border:1px solid var(--rosa-chiaro);border-radius:18px;margin-bottom:12px;background:var(--cipria)}
+.usr b{color:var(--prugna)}
+.usr small{display:block;color:#76604f}
+.usr .ac{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.usr .ed{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.usr .ed .field{margin:0}
+.pill.admin{background:#e6d9ff;color:#5b2aa8}
+.pill.cliente{background:#d7f5e5;color:#157a47}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,100px);background:var(--prugna);color:#fff;padding:14px 28px;border-radius:50px;box-shadow:0 12px 34px rgba(0,0,0,.3);transition:.4s;z-index:300;font-weight:500}
 .toast.show{transform:translate(-50%,0)}
+/* calendario */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+.calhead h4{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--prugna);text-transform:capitalize;margin:0}
+.calhead .nav{display:flex;gap:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:#76604f;margin-bottom:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{text-align:center;font-size:.75rem;font-weight:600;color:#9a8170;text-transform:uppercase;padding:4px 0}
+.cd{min-height:108px;background:#fff;border:1px solid var(--rosa-chiaro);border-radius:14px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:.2s;text-align:left;font-family:inherit;color:inherit}
+.cd:hover{border-color:var(--fucsia)}
+.cd.out{opacity:.4}
+.cd.wk{background:#f1ebe3}
+.cd.ferie{background:repeating-linear-gradient(135deg,#fff4d6 0 8px,#ffeab3 8px 16px);border-color:#f0c75e}
+.cd.oggi{box-shadow:inset 0 0 0 2px var(--fucsia)}
+.cd.sel{border-color:var(--fucsia);box-shadow:0 6px 18px rgba(214,25,110,.25)}
+.cd .n{font-weight:600;font-size:.85rem;color:var(--prugna);display:flex;justify-content:space-between;gap:4px}
+.cd .n em{font-style:normal;font-size:.68rem;font-weight:600;color:#9a6b00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev{font-size:.7rem;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid}
+.ev.attesa{background:#fff6dc;border-color:#e0a800;color:#6b4b00}
+.ev.confermata{background:#e3f8ec;border-color:#1f9a5a;color:#11623a}
+.ev.annullata{background:#ffe9ef;border-color:#d4385f;color:#8a0f33;text-decoration:line-through}
+.ev.more{background:none;border:0;color:#9a8170;padding:0 6px}
+.cnt{display:none}
+.daydet{margin-top:22px;border-top:1px solid var(--rosa-chiaro);padding-top:20px}
+.daydet h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--prugna);margin-bottom:12px;text-transform:capitalize}
+.ferie-box{background:#fff4d6;border:1px solid #f0c75e;border-radius:14px;padding:12px 16px;margin-bottom:12px;color:#6b4b00}
+@media(max-width:700px){
+  .cal{gap:3px}
+  .cd{min-height:58px;padding:4px;border-radius:10px;align-items:center}
+  .cd .n{justify-content:center}.cd .n em,.cd .ev{display:none}
+  .cnt{display:inline-block;background:var(--grad);color:#fff;border-radius:50px;font-size:.68rem;font-weight:600;padding:1px 7px}
+  .cal .dow{font-size:.65rem}
+}
 .note-box{background:var(--cipria);border:1px dashed var(--rosa);border-radius:16px;padding:16px 20px;font-size:.88rem;margin-top:22px}
 @media(max-width:800px){
   .bk{grid-template-columns:1fr}.bk .ac{justify-content:flex-start}
+  .usr,.usr .ed{grid-template-columns:1fr}.usr .ac{justify-content:flex-start}
   .day{grid-template-columns:1fr auto}.day .rng{grid-column:1/-1}
   .panel{padding:22px 16px}
 }
 </style>
 </head>
-<body>
+<body class="light">
 
 <!-- GESTIONALE -->
 <div id="appView" class="hidden">
@@ -104,8 +146,10 @@ h2.t{font-size:2rem;margin-bottom:6px}
 
     <div class="tabs" id="tabs">
       <button class="tab on" data-v="v1">📅 Prenotazioni</button>
+      <button class="tab" data-v="v6">🗓 Calendario</button>
       <button class="tab" data-v="v2">🕒 Orari</button>
       <button class="tab" data-v="v3">🌴 Ferie &amp; chiusure</button>
+      <button class="tab" data-v="v5">👥 Utenti</button>
       <button class="tab" data-v="v4">⚙️ Impostazioni</button>
     </div>
 
@@ -114,6 +158,29 @@ h2.t{font-size:2rem;margin-bottom:6px}
       <h3>Prenotazioni</h3>
       <div class="toolbar" id="flt"></div>
       <div id="bkList"></div>
+    </div>
+
+    <!-- calendario -->
+    <div class="panel view hidden" id="v6">
+      <h3>Calendario</h3>
+      <p class="sub" style="margin-bottom:6px">Tutte le prenotazioni ricevute e i giorni di ferie o chiusura. Tocca un giorno per vedere i dettagli.</p>
+      <div class="calhead">
+        <h4 id="calTitle"></h4>
+        <div class="nav">
+          <button class="mini" id="calPrev" aria-label="Mese precedente">‹</button>
+          <button class="mini" id="calToday">Oggi</button>
+          <button class="mini" id="calNext" aria-label="Mese successivo">›</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#e0a800"></i>Da confermare</span>
+        <span><i style="background:#1f9a5a"></i>Confermata</span>
+        <span><i style="background:#d4385f"></i>Annullata</span>
+        <span><i style="background:#ffeab3;border:1px solid #f0c75e"></i>Ferie / chiusura</span>
+        <span><i style="background:#f1ebe3;border:1px solid var(--rosa-chiaro)"></i>Chiuso (orario settimanale)</span>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="daydet" id="dayDet"></div>
     </div>
 
     <!-- orari -->
@@ -147,11 +214,39 @@ h2.t{font-size:2rem;margin-bottom:6px}
       <div id="clList"></div>
     </div>
 
+    <!-- utenti -->
+    <div class="panel view hidden" id="v5">
+      <h3>Utenti</h3>
+      <p class="sub" style="margin-bottom:14px">Account registrati sul sito (prenotare senza account è comunque possibile). Puoi modificare i dati, dare o togliere il ruolo di admin ed eliminare un account (le sue prenotazioni restano nell'elenco).</p>
+      <form id="uForm" style="margin-bottom:26px">
+        <h3 style="font-size:1.25rem;margin-bottom:14px">Nuovo account</h3>
+        <div class="row">
+          <div class="field"><label>Nome e cognome</label><input id="unome" required></div>
+          <div class="field"><label>Telefono</label><input id="utel" type="tel"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Email</label><input id="uemail" type="email" required></div>
+          <div class="field"><label>Password (min. 6 caratteri)</label><input id="upw" type="text" minlength="6" required autocomplete="off"></div>
+        </div>
+        <div class="field" id="urolef" style="max-width:240px"><label>Ruolo</label><select id="urole"><option value="cliente">cliente</option><option value="admin">admin</option></select></div>
+        <button class="btn sm">Crea account</button>
+      </form>
+      <div class="field" style="max-width:340px"><input id="uq" type="search" placeholder="Cerca per nome, email o telefono"></div>
+      <div id="uList"></div>
+    </div>
+
     <!-- impostazioni -->
     <div class="panel view hidden" id="v4">
       <h3>Impostazioni</h3>
-      <p class="sub" style="margin-bottom:20px">Sicurezza e backup dei dati.</p>
+      <p class="sub" style="margin-bottom:20px">Il tuo profilo, sicurezza e backup dei dati.</p>
+      <form id="nameForm" style="max-width:420px;margin-bottom:26px">
+        <h3 style="font-size:1.25rem;margin-bottom:14px">Il tuo nome</h3>
+        <div class="field"><label>Nome visualizzato</label><input id="nn" maxlength="40" required autocomplete="off"></div>
+        <p style="font-size:.82rem;color:#9a8170;margin:-8px 0 14px">Per accedere continui a usare il nome utente <b id="loginName"></b>.</p>
+        <button class="btn sm">Cambia nome</button>
+      </form>
       <form id="pwForm" style="max-width:420px">
+        <h3 style="font-size:1.25rem;margin-bottom:14px">Password</h3>
         <div class="field"><label>Nuova password (min. 6 caratteri)</label><input type="password" id="np" minlength="6" required></div>
         <div class="field"><label>Ripeti password</label><input type="password" id="np2" minlength="6" required></div>
         <button class="btn sm">Cambia password</button>
@@ -177,3 +272,4 @@ h2.t{font-size:2rem;margin-bottom:6px}
 <script src="admin.js"></script>
 </body>
 </html>
+
