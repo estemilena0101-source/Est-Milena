@@ -298,3 +298,7 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 /* Home: solo il logo Estè, un poco piu in alto */
 .hero .inner{transform:translateY(-5vh)}
 .hero h1.hero-logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(5.5rem,17vw,11rem);letter-spacing:2px;line-height:1;margin-bottom:34px;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+
+/* Logo piu in alto e staccato dalle scritte sotto */
+.hero .inner .tag,.hero h1.hero-logo{position:relative;top:-9vh}
+.hero .lead-chips{margin-top:10px}
