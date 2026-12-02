@@ -29,7 +29,9 @@ document.body.insertAdjacentHTML('beforeend',`
   </div>
   <div class="copy">© ${new Date().getFullYear()} Estè Centro Estetico · Tutti i diritti riservati</div>
 </div></footer>
-<div class="float-social"><a class="ig" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${igSvg}</a><a class="fb" href="${FB}" target="_blank" rel="noopener" aria-label="Facebook">${fbSvg}</a></div>`);
+<div class="float-social"><a class="ig" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${igSvg}</a><a class="fb" href="${FB}" target="_blank" rel="noopener" aria-label="Facebook">${fbSvg}</a></div>${/dimagrimento\.html/.test(location.pathname)?"":`<a class="ba-mini" href="dimagrimento.html" aria-label="Risultati dimagrimento: prima e dopo"><span class="ba-mini-tag">Prima &amp; Dopo</span><img class="on" src="assets/risultati/ba-1.jpg" alt="Prima e dopo Estè" loading="lazy"><img src="assets/risultati/ba-5.jpg" alt="Prima e dopo Estè" loading="lazy"><img src="assets/risultati/ba-6.jpg" alt="Prima e dopo Estè" loading="lazy"><img src="assets/risultati/ba-8.jpg" alt="Prima e dopo Estè" loading="lazy"></a>`}`);
+// slide automatica del mini riquadro prima/dopo
+(function(){const im=document.querySelectorAll(".ba-mini img");if(im.length<2)return;let i=0;setInterval(()=>{im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},2800)})();
 
 // Menu: se sei connessa/o il pulsante mostra il nome (promemoria scritto da data.js al login)
 try{
