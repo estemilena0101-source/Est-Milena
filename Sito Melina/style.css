@@ -294,3 +294,7 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 
 /* Telefono: niente bollini servizi nella home */
 @media(max-width:700px){.hero .lead-chips{display:none}}
+
+/* Home: solo il logo Estè, un poco piu in alto */
+.hero .inner{transform:translateY(-5vh)}
+.hero h1.hero-logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(5.5rem,17vw,11rem);letter-spacing:2px;line-height:1;margin-bottom:34px;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.5)}
