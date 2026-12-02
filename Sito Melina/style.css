@@ -291,3 +291,6 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 .ba-mini img.on{opacity:1}
 .ba-mini-tag{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 6px 6px;text-align:center;font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--oro);background:linear-gradient(180deg,transparent,rgba(31,26,19,.92))}
 @media(max-width:600px){.ba-mini{width:96px;height:96px;left:12px;bottom:12px;border-radius:14px}.ba-mini-tag{font-size:.5rem;letter-spacing:1px}.float-social{right:12px;bottom:12px}}
+
+/* Telefono: niente bollini servizi nella home */
+@media(max-width:700px){.hero .lead-chips{display:none}}
