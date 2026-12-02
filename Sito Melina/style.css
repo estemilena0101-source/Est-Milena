@@ -278,3 +278,10 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 }
 
 
+
+/* Foto nei riquadri servizi della home */
+.svc .card{padding-top:0;overflow:hidden}
+.svc .card .card-img{display:block;width:calc(100% + 60px);max-width:none;height:200px;object-fit:cover;margin:0 -30px 24px;transition:transform .5s}
+.svc .card:hover .card-img{transform:scale(1.04)}
+.svc .card .num{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55);z-index:2}
+.svc .card:hover .num{color:#fff}
