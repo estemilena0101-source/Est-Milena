@@ -112,7 +112,7 @@
       <div class="big">💖</div>
       <h3>Grazie <span id="okName"></span>!</h3>
       <p id="okMsg">Abbiamo ricevuto la tua richiesta. Ti contatteremo presto per confermare.</p>
-      <a id="gcal" class="btn outline" target="_blank" rel="noopener" style="margin-top:20px">📅 Aggiungi a Google Calendar</a>
+      <a id="gcal" class="btn outline" target="_blank" rel="noopener" style="margin-top:20px">Aggiungi a Google Calendar</a>
       <a href="index.html" class="btn" style="margin-top:20px">Torna alla home</a>
     </div>
   </div>
@@ -169,7 +169,7 @@ async function _slots(t){
   $('hint').textContent='Cerco gli orari liberi…';
   const r=await DB.slotsFor(v,dur);
   if(t!==tok)return;
-  if(r.closed){chiuso=true;g.innerHTML='';ora='';$('hint').textContent='😴 Il centro è chiuso questo giorno ('+r.reason+'). Scegli un altro giorno.';return}
+  if(r.closed){chiuso=true;g.innerHTML='';ora='';$('hint').textContent='Il centro è chiuso questo giorno ('+r.reason+'). Scegli un altro giorno.';return}
   if(!r.slots.includes(ora))ora='';
   if(!r.slots.length){g.innerHTML='';$('hint').textContent='Nessun orario libero per '+dur+' minuti in questo giorno: prova un altro giorno o riduci i trattamenti.';return}
   $('hint').textContent=sel.length?'Orari disponibili per la durata dei trattamenti scelti ('+dur+' min).':'Scegli l\'orario che preferisci.';
@@ -257,7 +257,7 @@ $('bookForm').addEventListener('submit',async e=>{
   const check=await DB.slotsFor($('data').value,dur);
   if(check.closed||!check.slots.includes(ora)){
     btn.textContent='Conferma prenotazione';
-    $('note').textContent='😔 Questo orario è appena stato occupato: scegline un altro.';
+    $('note').textContent='Questo orario è appena stato occupato: scegline un altro.';
     ora='';await drawSlots();return;
   }
   const r=await DB.addBooking({

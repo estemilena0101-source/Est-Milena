@@ -36,7 +36,7 @@ document.body.insertAdjacentHTML('beforeend',`
 // Menu: se sei connessa/o il pulsante mostra il nome (promemoria scritto da data.js al login)
 try{
   const n=JSON.parse(localStorage.getItem("este_nav")||"null"),a=document.getElementById("navAcc");
-  if(n){a.textContent=(n.role==="admin"?"🛠 ":"👤 ")+n.name;if(n.role==="admin")a.href="admin.html"}
+  if(n){a.textContent=(n.role==="admin"?"":"")+n.name;if(n.role==="admin")a.href="admin.html"}
 }catch(e){}
 
 const hd=document.getElementById('hd'),bg=document.getElementById('bg'),mn=document.getElementById('mn');

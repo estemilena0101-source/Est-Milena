@@ -59,7 +59,7 @@
           <div class="field"><label>Email o nome utente</label><input id="le" autocomplete="username" required></div>
           <div class="field"><label>Password</label><input type="password" id="lp" autocomplete="current-password" required></div>
           <div class="err" id="lerr"></div>
-          <button type="button" class="mini hidden" id="resend" style="margin-bottom:14px">📩 Reinvia la mail di conferma</button>
+          <button type="button" class="mini hidden" id="resend" style="margin-bottom:14px">Reinvia la mail di conferma</button>
           <button class="btn" style="width:100%">Accedi</button>
           <p style="text-align:center;margin-top:14px"><button type="button" id="forgot" style="border:0;background:none;color:var(--fucsia);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline">Password dimenticata?</button></p>
         </form>
@@ -104,7 +104,7 @@
       <div class="mybk">
         <h3 style="margin-bottom:18px">Le mie prenotazioni</h3>
         <div id="cal" class="hidden" style="background:var(--cipria);border:1px dashed var(--rosa);border-radius:16px;padding:16px 20px;margin-bottom:18px">
-          <b>📆 Tieni Google Calendar sempre aggiornato</b>
+          <b>Tieni Google Calendar sempre aggiornato</b>
           <p style="font-size:.88rem;margin:6px 0 12px">Collega il tuo calendario una volta sola: le prenotazioni compaiono da sole e si aggiornano quando vengono confermate, annullate o cancellate (Google ricontrolla ogni qualche ora).</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="mini ok2" id="calLink" target="_blank" rel="noopener">Collega a Google Calendar</a>
@@ -144,13 +144,13 @@ async function view(){
     $('calCopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('calCopy').textContent='Copiato ✓'}catch(e){prompt('Copia questo link e incollalo in Google Calendar → Altri calendari → Da URL:',u)}};
   });
   const l=(await DB.listBookings()).sort((a,b)=>(b.data+b.ora).localeCompare(a.data+a.ora));
-  if(!l.length){$('list').innerHTML='<div class="empty">🌸 Non hai ancora prenotazioni.</div>';return}
+  if(!l.length){$('list').innerHTML='<div class="empty">Non hai ancora prenotazioni.</div>';return}
   $('list').innerHTML=l.map(b=>{
     const k=b.stato==='in attesa'?'attesa':b.stato;
     const can=b.stato!=='annullata'&&b.data>=DB.today();
     return `<div class="bk"><div><b>${DB.fmtDate(b.data)} · ${b.ora}</b><span class="pill ${k}">${b.stato}</span>
       <small>${DB.esc((b.servizi||[]).join(', '))} · € ${b.prezzo}</small></div>
-      ${can?`<span style="display:flex;gap:8px;flex-wrap:wrap"><a class="mini" target="_blank" rel="noopener" href="${DB.esc(DB.gcalUrl(b))}">📅 Google Calendar</a><button class="mini" data-id="${b.id}">Annulla</button></span>`:''}</div>`}).join('');
+      ${can?`<span style="display:flex;gap:8px;flex-wrap:wrap"><a class="mini" target="_blank" rel="noopener" href="${DB.esc(DB.gcalUrl(b))}">Google Calendar</a><button class="mini" data-id="${b.id}">Annulla</button></span>`:''}</div>`}).join('');
   $('list').querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
     if(!confirm('Vuoi annullare questa prenotazione?'))return;
     const r=await DB.setBookingStatus(b.dataset.id,'annullata');

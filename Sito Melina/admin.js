@@ -32,7 +32,7 @@ function kpis(){
   const att=BKS.filter(b=>b.stato==='in attesa').length;
   const prox=BKS.filter(b=>b.data>=t&&b.stato!=='annullata').length;
   const cl=CFG.closures.find(c=>t>=c.from&&t<=(c.to||c.from)),day=CFG.week[new Date().getDay()];
-  const stato=cl?`🌴 ${DB.esc(cl.tipo)}`:(!day.open?'😴 Chiuso oggi':'✅ Aperto oggi');
+  const stato=cl?`${DB.esc(cl.tipo)}`:(!day.open?'Chiuso oggi':'Aperto oggi');
   $('kpis').innerHTML=`
    <div class="kpi"><small>Prenotazioni oggi</small><b>${oggi}</b></div>
    <div class="kpi"><small>Da confermare</small><b>${att}</b></div>
@@ -58,12 +58,12 @@ function bookings(){
       <div class="when"><b>${DB.esc(b.ora)}</b><small>${DB.fmtDate(b.data)}</small></div>
       <div class="who"><b>${DB.esc(b.nome)}</b><span class="pill ${k}">${b.stato}</span>
         <small>${DB.esc((b.servizi||[]).join(', '))} · ${b.min||'?'} min · € ${b.prezzo??'?'}</small>
-        <small>📞 <a href="tel:${DB.esc(b.tel)}">${DB.esc(b.tel)}</a>${b.email?' · ✉️ '+DB.esc(b.email):''}</small>
-        ${b.note?`<small>📝 ${DB.esc(b.note)}</small>`:''}</div>
+        <small><a href="tel:${DB.esc(b.tel)}">${DB.esc(b.tel)}</a>${b.email?' · '+DB.esc(b.email):''}</small>
+        ${b.note?`<small>${DB.esc(b.note)}</small>`:''}</div>
       <div class="ac">
         ${b.stato!=='confermata'?`<button class="mini ok2" data-a="confermata" data-id="${b.id}">Conferma</button>`:''}
         ${b.stato!=='annullata'?`<button class="mini ko" data-a="annullata" data-id="${b.id}">Annulla</button>`:''}
-        <button class="mini ko" data-a="del" data-id="${b.id}">🗑</button>
+        <button class="mini ko" data-a="del" data-id="${b.id}">Elimina</button>
       </div></div>`}).join('');
   $('bkList').querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
     let r;
@@ -93,7 +93,7 @@ function cal(){
     const cls=['cd',d.getMonth()!==m?'out':'',cl?'ferie':(!wk||!wk.open?'wk':''),k===t?'oggi':'',k===calSel?'sel':''].join(' ');
     const ev=l.slice(0,3).map(b=>{const s=b.stato==='in attesa'?'attesa':b.stato;return `<div class="ev ${s}" title="${DB.esc(b.ora+' '+b.nome)}">${DB.esc(b.ora)} ${DB.esc(b.nome)}</div>`}).join('');
     h+=`<button type="button" class="${cls}" data-d="${k}">
-      <span class="n">${d.getDate()}${cl?`<em>🌴 ${DB.esc(cl.tipo)}</em>`:''}</span>
+      <span class="n">${d.getDate()}${cl?`<em>${DB.esc(cl.tipo)}</em>`:''}</span>
       ${ev}${l.length>3?`<div class="ev more">+${l.length-3} altre</div>`:''}
       ${attive.length?`<span class="cnt">${attive.length}</span>`:''}</button>`;
   }
@@ -106,8 +106,8 @@ function dayDetail(byDay){
   const k=calSel,l=byDay[k]||[],cl=CFG.closures.find(c=>k>=c.from&&k<=(c.to||c.from));
   const wk=CFG.week[new Date(k+'T12:00').getDay()];
   let h=`<h4>${DB.fmtDate(k,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h4>`;
-  if(cl)h+=`<div class="ferie-box">🌴 <b>${DB.esc(cl.tipo)}</b>${cl.motivo?' · '+DB.esc(cl.motivo):''}<br><small>${cl.to&&cl.to!==cl.from?'Dal '+DB.fmtDate(cl.from)+' al '+DB.fmtDate(cl.to):'Solo questo giorno'}</small></div>`;
-  else if(!wk||!wk.open)h+=`<div class="ferie-box" style="background:#f1ebe3;border-color:var(--rosa-chiaro);color:#76604f">😴 Giorno di chiusura settimanale</div>`;
+  if(cl)h+=`<div class="ferie-box"><b>${DB.esc(cl.tipo)}</b>${cl.motivo?' · '+DB.esc(cl.motivo):''}<br><small>${cl.to&&cl.to!==cl.from?'Dal '+DB.fmtDate(cl.from)+' al '+DB.fmtDate(cl.to):'Solo questo giorno'}</small></div>`;
+  else if(!wk||!wk.open)h+=`<div class="ferie-box" style="background:#f1ebe3;border-color:var(--rosa-chiaro);color:#76604f">Giorno di chiusura settimanale</div>`;
   if(!l.length)h+='<div class="empty" style="padding:24px 10px">Nessuna prenotazione in questo giorno.</div>';
   else h+=l.map(b=>{
     const s=b.stato==='in attesa'?'attesa':b.stato;
@@ -115,8 +115,8 @@ function dayDetail(byDay){
       <div class="when"><b>${DB.esc(b.ora)}</b><small>${b.min||'?'} min</small></div>
       <div class="who"><b>${DB.esc(b.nome)}</b><span class="pill ${s}">${b.stato}</span>
         <small>${DB.esc((b.servizi||[]).join(', '))} · € ${b.prezzo??'?'}</small>
-        <small>📞 <a href="tel:${DB.esc(b.tel)}">${DB.esc(b.tel)}</a>${b.email?' · ✉️ '+DB.esc(b.email):''}</small>
-        ${b.note?`<small>📝 ${DB.esc(b.note)}</small>`:''}</div>
+        <small><a href="tel:${DB.esc(b.tel)}">${DB.esc(b.tel)}</a>${b.email?' · '+DB.esc(b.email):''}</small>
+        ${b.note?`<small>${DB.esc(b.note)}</small>`:''}</div>
       <div class="ac">
         ${b.stato!=='confermata'?`<button class="mini ok2" data-a="confermata" data-id="${b.id}">Conferma</button>`:''}
         ${b.stato!=='annullata'?`<button class="mini ko" data-a="annullata" data-id="${b.id}">Annulla</button>`:''}
@@ -140,11 +140,11 @@ function users(){
   if(!l.length){$('uList').innerHTML='<div class="empty"><div class="big">👥</div>Nessun utente trovato.</div>';return}
   $('uList').innerHTML=l.map(u=>{
     const mine=u.id===(ME&&ME.id),n=BKS.filter(b=>b.userId===u.id).length;
-    const head=`<div><b>${DB.esc(u.nome||'(senza nome)')}</b><span class="pill ${u.role}">${u.role}</span>${u.confirmed===false?'<span class="pill attesa">⏳ email da confermare</span>':''}${mine?' <small style="display:inline">(tu)</small>':''}
-        <small>✉️ ${DB.esc(u.email)}${u.tel?' · 📞 '+DB.esc(u.tel):''}</small>
+    const head=`<div><b>${DB.esc(u.nome||'(senza nome)')}</b><span class="pill ${u.role}">${u.role}</span>${u.confirmed===false?'<span class="pill attesa">email da confermare</span>':''}${mine?' <small style="display:inline">(tu)</small>':''}
+        <small>${DB.esc(u.email)}${u.tel?' · '+DB.esc(u.tel):''}</small>
         <small>${n} prenotazion${n===1?'e':'i'}</small></div>`;
-    const acts=`<div class="ac">${u.confirmed===false?`<button class="mini ok2" data-a="confirm" data-id="${u.id}">✅ Conferma email</button>`:''}<button class="mini" data-a="edit" data-id="${u.id}">✏️ Modifica</button>
-        ${mine?'':`<button class="mini ko" data-a="del" data-id="${u.id}">🗑 Elimina</button>`}</div>`;
+    const acts=`<div class="ac">${u.confirmed===false?`<button class="mini ok2" data-a="confirm" data-id="${u.id}">Conferma email</button>`:''}<button class="mini" data-a="edit" data-id="${u.id}">Modifica</button>
+        ${mine?'':`<button class="mini ko" data-a="del" data-id="${u.id}">Elimina</button>`}</div>`;
     const form=editing===u.id?`<div class="ed">
         <div class="field"><label>Nome</label><input data-f="nome" value="${DB.esc(u.nome)}"></div>
         <div class="field"><label>Telefono</label><input data-f="tel" value="${DB.esc(u.tel)}"></div>
@@ -225,7 +225,7 @@ function closures(){
     const n=bk.filter(b=>b.data>=x.from&&b.data<=to&&b.data>=t).length;
     return `<div class="cl ${past?'past':''}"><div><b>${DB.esc(x.tipo)}${x.motivo?' · '+DB.esc(x.motivo):''}</b>
       <small>${x.to&&x.to!==x.from?'Dal '+DB.fmtDate(x.from)+' al '+DB.fmtDate(x.to):DB.fmtDate(x.from)}${past?' (passata)':''}</small>
-      ${n?`<small class="warn">⚠ ${n} prenotazion${n>1?'i':'e'} in questo periodo da gestire</small>`:''}</div>
+      ${n?`<small class="warn">${n} prenotazion${n>1?'i':'e'} in questo periodo da gestire</small>`:''}</div>
       <button class="mini ko" data-id="${x.id}">Rimuovi</button></div>`}).join('');
   $('clList').querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
     const r=await DB.removeClosure(b.dataset.id);
@@ -247,8 +247,8 @@ $('clForm').onsubmit=async e=>{
 /* IMPOSTAZIONI */
 function fillName(){
   $('nn').value=ME.name;$('loginName').textContent=ME.login||ME.name;
-  $('who').textContent='🛠 '+ME.name;
-  document.querySelector('.t').textContent='Ciao '+ME.name+' 👋';
+  $('who').textContent=''+ME.name;
+  document.querySelector('.t').textContent='Ciao '+ME.name+' ';
 }
 $('nameForm').onsubmit=async e=>{
   e.preventDefault();
