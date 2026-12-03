@@ -109,3 +109,13 @@ addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('l
     new Promise(r=>setTimeout(r,1800))
   ]).then(ok,ok);
 })();
+
+// Barra trasparente: nelle pagine chiare le scritte diventano scure quando sotto c'e' il crema
+(function(){
+  if(!document.body.classList.contains('light'))return;
+  const h=document.querySelector('header'),top=document.querySelector('.page-head');
+  if(!h||!top)return;
+  const upd=()=>{const f=document.querySelector('footer');
+    h.classList.toggle('on-light',top.getBoundingClientRect().bottom<50&&!(f&&f.getBoundingClientRect().top<-20))};
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();

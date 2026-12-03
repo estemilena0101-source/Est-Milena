@@ -365,3 +365,15 @@ html.fonts-ready .hero h1.hero-logo{opacity:1}
 
 /* Dimagrimento: foto subito sotto il titolo Prima e dopo */
 .page-head + .ba-section{padding-top:30px}
+
+/* Barra in alto sempre trasparente */
+header,header.scrolled{background:transparent;box-shadow:none;border-bottom:0;backdrop-filter:none}
+header .logo,header .menu a:not(.btn){text-shadow:0 1px 10px rgba(0,0,0,.55)}
+/* quando sotto la barra c'e' uno sfondo chiaro, scritte scure */
+header.on-light .logo,header.on-light .logo span{color:#2a2116;text-shadow:none}
+header.on-light .burger:not(.open) span{background:#2a2116}
+@media(min-width:901px){
+  header.on-light .menu a:not(.btn){color:#2a2116;text-shadow:none}
+  header.on-light .menu a.active{color:var(--verde)}
+  body.light header.on-light .btn.outline{color:var(--verde)!important;border-color:var(--verde)!important}
+}
