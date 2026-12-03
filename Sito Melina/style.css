@@ -302,3 +302,6 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 /* Logo piu in alto e staccato dalle scritte sotto */
 .hero .inner .tag,.hero h1.hero-logo{position:relative;top:-9vh}
 .hero .lead-chips{margin-top:10px}
+
+/* Telefono: video di sfondo intero, senza tagli ai lati */
+@media(max-width:700px){.hero-video{object-fit:contain;background:#1f1a13}}
