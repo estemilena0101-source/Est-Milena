@@ -353,3 +353,8 @@ body.light footer{background:linear-gradient(180deg,#f4ecd8 0,#14100b 120px);pad
 body{animation:pageIn .7s ease both}
 body.leaving{opacity:0;transition:opacity .28s ease}
 @media(prefers-reduced-motion:reduce){body{animation:none}body.leaving{opacity:1;transition:none}}
+
+/* Logo della home: compare solo quando il carattere e' caricato, cosi' non scatta */
+.hero h1.hero-logo{opacity:0;transition:opacity .6s ease;animation:logoFailsafe 0s linear 2.5s forwards}
+html.fonts-ready .hero h1.hero-logo{opacity:1}
+@keyframes logoFailsafe{to{opacity:1}}

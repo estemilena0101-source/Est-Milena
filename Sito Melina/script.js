@@ -99,3 +99,13 @@ document.addEventListener('click',e=>{
   setTimeout(()=>{location.href=a.href},280);
 });
 addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
+
+// Aspetta il carattere del logo prima di mostrarlo (evita lo scatto grande -> piccolo)
+(function(){
+  const ok=()=>document.documentElement.classList.add('fonts-ready');
+  if(!(document.fonts&&document.fonts.load)){ok();return}
+  Promise.race([
+    Promise.all([document.fonts.load('italic 600 100px "Cormorant Garamond"'),document.fonts.ready]),
+    new Promise(r=>setTimeout(r,1800))
+  ]).then(ok,ok);
+})();
