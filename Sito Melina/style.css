@@ -365,3 +365,6 @@ html.fonts-ready .hero h1.hero-logo{opacity:1}
 
 /* Dimagrimento: foto subito sotto il titolo Prima e dopo */
 .page-head + .ba-section{padding-top:30px}
+
+/* Parole con la z: il corsivo calligrafico la faceva sembrare una g */
+.page-head h1 em.chiara,.sec-head h2 em.chiara{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:1.05em}
