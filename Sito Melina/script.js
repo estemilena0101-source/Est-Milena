@@ -85,3 +85,17 @@ if(f){
   lb.addEventListener('click',()=>lb.classList.remove('open'));
   addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 })();
+
+// Dissolvenza quando si passa da una pagina all'altra
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
+  const h=a.getAttribute('href');
+  if(!h||h.charAt(0)==='#'||/^(mailto:|tel:|javascript:)/i.test(h))return;
+  let u;try{u=new URL(a.href,location.href)}catch(_){return}
+  if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search))return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  e.preventDefault();document.body.classList.add('leaving');
+  setTimeout(()=>{location.href=a.href},280);
+});
+addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('leaving')});
