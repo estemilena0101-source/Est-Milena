@@ -362,3 +362,6 @@ html.fonts-ready .hero h1.hero-logo{opacity:1}
 /* Dimagrimento: Perdi peso sta dopo i risultati */
 .promo-head{margin-top:80px}
 .ba-section .promo-row{margin-bottom:0}
+
+/* Dimagrimento: foto subito sotto il titolo Prima e dopo */
+.page-head + .ba-section{padding-top:30px}
