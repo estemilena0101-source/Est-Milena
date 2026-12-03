@@ -147,6 +147,38 @@ body.light .tabs .tab.on{background:var(--oro)!important;color:#2a2116!important
 .mini{background:#fbf6e9;border-color:#d9c88f}
 .toast{border:1px solid var(--oro)}
 body::after{display:none!important}body{padding-bottom:0!important}
+/* ===== Telefono: gestionale piu compatto e ordinato ===== */
+@media(max-width:700px){
+  .top .in{padding:8px 0;gap:8px}
+  .top .logo{font-size:1.4rem}
+  .top .acts{gap:6px}
+  .top .mini{padding:5px 10px;font-size:.7rem}
+  .wrap{padding:16px 0 40px}
+  body.light h2.t{font-size:1.5rem;margin-bottom:0}
+  body.light .wrap>.sub{font-size:.8rem;margin-bottom:12px;line-height:1.4}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .kpi{padding:9px 12px;border-radius:14px}
+  .kpi small{font-size:.68rem;line-height:1.2;display:block}
+  .kpi b{font-size:1.5rem;line-height:1.1}
+  .kpi.stato b{font-size:.95rem;line-height:1.25}
+  body.light .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;margin-bottom:12px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  body.light .tabs .tab{flex:0 0 auto;padding:7px 12px!important;font-size:.66rem;letter-spacing:.5px;white-space:nowrap}
+  .panel{padding:14px 12px;border-radius:18px}
+  .panel h3{font-size:1.2rem}
+  .toolbar{gap:6px;margin:10px 0 12px}
+  .bk{grid-template-columns:auto 1fr;gap:6px 12px;padding:10px 12px;border-radius:14px;margin-bottom:8px}
+  .bk .when b{font-size:1.05rem}
+  .bk .when small{font-size:.72rem}
+  .bk .who{font-size:.85rem;line-height:1.35}
+  .bk .who small{font-size:.74rem;line-height:1.35}
+  .bk .ac{grid-column:1/-1;justify-content:flex-start;gap:6px}
+  .mini{padding:6px 12px;font-size:.72rem}
+  .pill{padding:2px 9px;font-size:.66rem;margin-left:6px}
+  .cl,.usr{padding:10px 12px;border-radius:14px;margin-bottom:8px}
+  .day{padding:10px 0;gap:8px 12px}
+  .note-box{padding:12px 14px;font-size:.8rem;margin-top:14px}
+}
 </style>
 </head>
 <body class="light">
