@@ -305,3 +305,6 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 
 /* Telefono: video di sfondo intero, senza tagli ai lati */
 @media(max-width:700px){.hero-video{object-fit:contain;background:#1f1a13}}
+
+/* Telefono: logo sopra il video, pulsanti sotto, video libero al centro */
+@media(max-width:700px){.hero .inner{transform:none}.hero h1.hero-logo{top:0;margin-bottom:calc(100vw + 24px)}.hero-btns{margin-bottom:20px}}
