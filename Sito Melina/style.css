@@ -358,3 +358,7 @@ body.leaving{opacity:0;transition:opacity .28s ease}
 .hero h1.hero-logo{opacity:0;transition:opacity .6s ease;animation:logoFailsafe 0s linear 2.5s forwards}
 html.fonts-ready .hero h1.hero-logo{opacity:1}
 @keyframes logoFailsafe{to{opacity:1}}
+
+/* Dimagrimento: Perdi peso sta dopo i risultati */
+.promo-head{margin-top:80px}
+.ba-section .promo-row{margin-bottom:0}
