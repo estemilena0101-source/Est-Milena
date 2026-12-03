@@ -308,3 +308,23 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 
 /* Telefono: logo sopra il video, pulsanti sotto, video libero al centro */
 @media(max-width:700px){.hero .inner{transform:none}.hero h1.hero-logo{top:0;margin-bottom:calc(100vw + 24px)}.hero-btns{margin-bottom:20px}}
+
+/* PC: i 5 riquadri servizi sulla stessa riga */
+@media(min-width:1100px){
+  .svc .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .svc .card{padding-left:20px;padding-right:20px}
+  .svc .card .card-img{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px;height:170px}
+  .svc .card h3{font-size:1.3rem}
+  .svc .card p{font-size:.88rem}
+}
+
+/* Telefono: barra fissa in fondo con riquadro prima/dopo e social, senza coprire i pulsanti */
+@media(max-width:700px){
+  body:has(.float-social){padding-bottom:76px}
+  body:has(.float-social)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:72px;background:#1f1a13;border-top:1px solid rgba(220,181,90,.35);z-index:80;pointer-events:none}
+  .ba-mini{width:56px;height:56px;left:14px;bottom:8px;border-radius:12px;z-index:90}
+  .ba-mini-tag{display:none}
+  .float-social{flex-direction:row;right:14px;bottom:11px;gap:10px;z-index:90}
+  .float-social a{width:50px;height:50px}
+  .hero{padding-bottom:90px}
+}
