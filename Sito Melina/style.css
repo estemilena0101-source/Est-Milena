@@ -336,3 +336,8 @@ footer .logo{color:#fff;margin-bottom:6px;display:inline-block}
 
 /* PC: pulsanti piu in basso per lasciare libere le scritte del video */
 @media(min-width:701px){.hero-btns{position:relative;top:130px}}
+
+/* Header: il pulsante Accedi / nome resta dorato e ben visibile anche quando scorri */
+body.light header .btn.outline{color:var(--oro)!important;border-color:var(--oro)!important;background:transparent}
+body.light header .btn.outline:hover{background:var(--oro);color:#2a2116!important}
+header.scrolled .btn.outline{background:rgba(220,181,90,.12)}
