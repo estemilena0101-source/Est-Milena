@@ -384,25 +384,31 @@ body.light .btn.outline:hover{color:#2a2116!important}
 .icon,.visual,.info-box{background:#2a2217}
 .steps .step:hover .dot,.float-social a:hover{background:#b8903a}
 
-/* ===== Dimagrimento: sfondo con tre video affiancati ===== */
-.page-head.dima-head{min-height:min(88vh,780px);display:flex;align-items:center;justify-content:center;padding:150px 0 110px;isolation:isolate}
-.dima-head .tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(220,181,90,.45);z-index:-2}
-.dima-head .tri div{position:relative;overflow:hidden;background:#1f1a13}
-.dima-head .tri video{width:100%;height:100%;object-fit:cover;display:block;animation:respiro 16s ease-in-out infinite alternate;will-change:transform}
-.dima-head .tri div:nth-child(2) video{animation-delay:-5s}
-.dima-head .tri div:nth-child(3) video{animation-delay:-10s}
+/* ===== Dimagrimento: tre video fissi in sottofondo mentre si scorre ===== */
+.dima .tri{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(220,181,90,.45);z-index:-1;pointer-events:none}
+.dima .tri div{position:relative;overflow:hidden;background:#1f1a13}
+.dima .tri video{width:100%;height:100%;object-fit:cover;display:block;animation:respiro 16s ease-in-out infinite alternate;will-change:transform}
+.dima .tri div:nth-child(2) video{animation-delay:-5s}
+.dima .tri div:nth-child(3) video{animation-delay:-10s}
 @keyframes respiro{from{transform:scale(1)}to{transform:scale(1.05)}}
-.dima-head::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(20,16,11,.78),rgba(20,16,11,.42) 100%),linear-gradient(180deg,rgba(20,16,11,.75) 0,rgba(20,16,11,0) 28%,rgba(20,16,11,0) 70%,var(--bg) 100%)}
-.dima-head::after{height:140px;z-index:-1}
+.dima .tri::after{content:"";position:absolute;inset:0;background:rgba(20,16,11,.55)}
+.dima .page-head.dima-head{min-height:min(88vh,780px);display:flex;align-items:center;justify-content:center;padding:150px 0 110px;background:transparent;isolation:isolate}
+.dima-head::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 46% at 50% 54%,rgba(20,16,11,.6),rgba(20,16,11,0) 100%)}
+.dima .page-head.dima-head::after{display:none}
 .dima-head .container{position:relative;animation:sale 1.1s ease both}
-.dima-head h1,.dima-head p{text-shadow:0 3px 24px rgba(0,0,0,.75)}
-.dima-head p{color:var(--crema)}
+.dima-head h1,.dima-head p,.dima .sec-head h2,.dima .sec-head p,.dima .ba-note{text-shadow:0 2px 18px rgba(0,0,0,.9)}
+.dima-head p,.dima .sec-head p,.dima .ba-note{color:var(--crema)}
 .dima-head .btn{margin-top:26px}
 @keyframes sale{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.dima .ba-section{background:transparent}
+.dima footer{background:linear-gradient(180deg,rgba(20,16,11,0),#14100b 130px)}
+/* foto un po' piu raccolte, cosi' il video si vede ai lati */
+@media(min-width:901px){.dima .ba-section .container{max-width:980px}.dima .ba-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
 @media(max-width:700px){
-  .page-head.dima-head{min-height:82vh;padding:130px 0 80px;align-items:flex-end}
-  .dima-head .tri{grid-template-columns:1fr;gap:0}
-  .dima-head .tri div:not(:nth-child(2)){display:none}
-  .dima-head::before{background:linear-gradient(180deg,rgba(20,16,11,.6) 0,rgba(20,16,11,.05) 25%,rgba(20,16,11,.15) 45%,rgba(20,16,11,.88) 78%,var(--bg) 100%)}
+  .dima .page-head.dima-head{min-height:82vh;padding:130px 0 80px;align-items:flex-end}
+  .dima .tri{grid-template-columns:1fr;gap:0}
+  .dima .tri div:not(:nth-child(2)){display:none}
+  .dima .tri::after{background:rgba(20,16,11,.45)}
+  .dima .ba-section .container{padding-left:34px;padding-right:34px}
 }
-@media(prefers-reduced-motion:reduce){.dima-head .tri video,.dima-head .container{animation:none}}
+@media(prefers-reduced-motion:reduce){.dima .tri video,.dima-head .container{animation:none}}
