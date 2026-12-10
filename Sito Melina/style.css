@@ -426,3 +426,15 @@ body.light .btn.outline:hover{color:#2a2116!important}
 .lightbox .lb-conta{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--crema);opacity:.75;font-size:.82rem;letter-spacing:3px;pointer-events:none}
 .lightbox.sola .lb-nav,.lightbox.sola .lb-conta{display:none}
 @media(max-width:700px){.lightbox{padding:10px}.lightbox .lb-nav{width:44px;height:44px}.lightbox .lb-prev{left:8px}.lightbox .lb-next{right:8px}}
+
+/* ===== Apertura morbida della foto ingrandita ===== */
+.lightbox{display:flex;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.lightbox.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+.lightbox img{transition:opacity .2s ease}
+/* Dimagrimento: dietro la foto ingrandita si continua a vedere il video */
+.dima .lightbox{background:rgba(15,12,8,.22)}
+.dima>.page-head,.dima>section,.dima>footer,.dima>header,.dima>.float-social,.dima>.ba-mini{transition:opacity .45s ease}
+.dima.lb-open>.page-head,.dima.lb-open>section,.dima.lb-open>footer,.dima.lb-open>header,.dima.lb-open>.float-social,.dima.lb-open>.ba-mini{opacity:0;pointer-events:none}
+.dima .tri::after{transition:background .45s ease}
+.dima.lb-open .tri::after{background:rgba(20,16,11,.38)}
+@media(prefers-reduced-motion:reduce){.lightbox,.lightbox.open{transition:none}}
