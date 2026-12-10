@@ -374,3 +374,5 @@ html.fonts-ready .hero h1.hero-logo{opacity:1}
 .este,.logo,.hero h1.hero-logo{font-family:"EsteLogo",Helvetica,Arial,sans-serif;font-style:normal;font-weight:700;text-transform:uppercase}
 .logo span{font-weight:600}
 .page-head h1 .este{color:var(--oro)}
+/* Nelle frasi resta "Estè" in minuscolo: maiuscolo solo il logo */
+.este{text-transform:none}
