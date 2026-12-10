@@ -246,7 +246,7 @@ $('clForm').onsubmit=async e=>{
 
 /* IMPOSTAZIONI */
 function fillName(){
-  $('nn').value=ME.name;$('loginName').textContent=ME.login||ME.name;
+  $('nn').value=ME.name;$('loginName').textContent=ME.name;
   $('who').textContent=''+ME.name;
   document.querySelector('.t').textContent='Ciao '+ME.name+' ';
 }
