@@ -401,7 +401,10 @@ body.light .btn.outline:hover{color:#2a2116!important}
 .dima-head .btn{margin-top:26px}
 @keyframes sale{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .dima .ba-section{background:transparent}
-.dima footer{background:linear-gradient(180deg,rgba(20,16,11,0),#14100b 130px)}
+.dima footer{background:#14100b;padding-top:60px}
+/* dal video al fondo pieno senza stacchi; da qui in giu il video non si vede piu */
+.dima .soft{background:linear-gradient(180deg,rgba(31,26,19,0) 0,var(--bg) 230px,var(--bg-2) 45%,var(--bg-2) 84%,var(--bg) 100%)}
+.dima .soft,.dima .band{margin-top:-1px}
 /* foto un po' piu raccolte, cosi' il video si vede ai lati */
 @media(min-width:901px){.dima .ba-section .container{max-width:980px}.dima .ba-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
 @media(max-width:700px){
@@ -438,3 +441,6 @@ body.light .btn.outline:hover{color:#2a2116!important}
 .dima .tri::after{transition:background .45s ease}
 .dima.lb-open .tri::after{background:rgba(20,16,11,.38)}
 @media(prefers-reduced-motion:reduce){.lightbox,.lightbox.open{transition:none}}
+/* il bagliore dorato della fascia entra sfumato, senza riga in cima */
+.dima .band::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 180px,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(180deg,transparent,#000 180px,#000 calc(100% - 120px),transparent)}
+@media(max-width:700px){body.dima{padding-bottom:72px}}
