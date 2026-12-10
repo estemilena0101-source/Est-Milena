@@ -281,7 +281,9 @@ $('imp').onchange=e=>{
 };
 
 async function render(){
-  [CFG,BKS,USERS]=await Promise.all([DB.getConfig(),DB.listBookings(),DB.listUsers()]);
+  const owner=await DB.isOwner();
+  document.querySelector('#tabs .tab[data-v="v5"]').style.display=owner?'':'none';
+  [CFG,BKS,USERS]=await Promise.all([DB.getConfig(),DB.listBookings(),owner?DB.listUsers():[]]);
   kpis();bookings();hours();closures();users();cal();
 }
 show();

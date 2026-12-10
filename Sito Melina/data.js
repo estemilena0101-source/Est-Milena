@@ -150,6 +150,7 @@ function makeLocal(){
       const all=admins();all.find(a=>a.user===n).nome=nome;U.write(K.admins,all);return{};
     },
     async exportAll(){return{cfg:cfg(),bookings:bks()}},
+    async isOwner(){return adminName()==='Admin1'},
     canImport:true,
     async importAll(d){U.write(K.cfg,d.cfg);U.write(K.bk,d.bookings);return{}}
   };
@@ -274,6 +275,8 @@ function makeSupa(){
       return err((await sb.rpc('admin_update_user',{uid:user.id,new_nome:nome,new_tel:p.tel,new_role:'admin'})).error);
     },
     async exportAll(){return{cfg:await this.getConfig(),bookings:await this.listBookings()}},
+    /* titolare (Melina): l'unico che gestisce gli utenti; il controllo vero è nel database */
+    async isOwner(){const{data}=await sb.rpc('is_owner');return data===true},
     canImport:false
   };
 }

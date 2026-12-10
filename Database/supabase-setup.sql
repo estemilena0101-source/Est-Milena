@@ -104,3 +104,68 @@ returns text language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.admin_login_email(text) from public;
 grant execute on function public.admin_login_email(text) to anon, authenticated;
+
+-- Titolare = account di Melina (admin1): l'unico che gestisce gli utenti.
+create or replace function public.is_owner()
+returns boolean language sql stable security definer set search_path = 'public' as $$
+  select public.is_admin() and exists (
+    select 1 from auth.users where id = auth.uid() and lower(email) = 'estemilena0101+admin1@gmail.com')
+$$;
+revoke all on function public.is_owner() from public;
+grant execute on function public.is_owner() to anon, authenticated;
+
+create or replace function public.admin_list_users()
+returns table(id uuid, nome text, tel text, email text, role text, confirmed boolean)
+language plpgsql security definer set search_path = 'public' as $$
+begin
+  if not public.is_owner() then raise exception 'Non autorizzato'; end if;
+  return query
+    select p.id, p.nome, p.tel, p.email, p.role, (u.email_confirmed_at is not null)
+    from public.profiles p join auth.users u on u.id = p.id
+    order by p.nome;
+end $$;
+
+create or replace function public.admin_confirm_user(uid uuid)
+returns void language plpgsql security definer set search_path = 'public' as $$
+begin
+  if not public.is_owner() then raise exception 'Non autorizzato'; end if;
+  update auth.users set email_confirmed_at = now() where id = uid and email_confirmed_at is null;
+end $$;
+
+create or replace function public.admin_delete_user(uid uuid)
+returns void language plpgsql security definer set search_path = 'public' as $$
+begin
+  if not public.is_owner() then raise exception 'Non autorizzato'; end if;
+  if uid = auth.uid() then raise exception 'Non puoi eliminare il tuo stesso account'; end if;
+  delete from auth.users where id = uid;
+end $$;
+
+do $do$
+declare def text;
+begin
+  select pg_get_functiondef('public.admin_create_user(text,text,text,text,text)'::regprocedure) into def;
+  def := replace(def, 'if not public.is_admin()', 'if not public.is_owner()');
+  execute def;
+end $do$;
+
+create or replace function public.admin_update_user(uid uuid, new_nome text, new_tel text, new_role text)
+returns void language plpgsql security definer set search_path = 'public' as $$
+begin
+  if not public.is_admin() then raise exception 'Non autorizzato'; end if;
+  if not public.is_owner() and (uid <> auth.uid() or new_role <> 'admin') then
+    raise exception 'Non autorizzato';
+  end if;
+  if new_role not in ('cliente','admin') then raise exception 'Ruolo non valido'; end if;
+  if uid = auth.uid() and new_role <> 'admin' then
+    raise exception 'Non puoi togliere a te stesso il ruolo di admin';
+  end if;
+  if new_role = 'admin' and exists (select 1 from public.profiles p
+       where p.role = 'admin' and p.id <> uid and lower(btrim(p.nome)) = lower(btrim(new_nome))) then
+    raise exception 'Questo nome è già usato da un altro gestore';
+  end if;
+  update public.profiles set nome = new_nome, tel = new_tel, role = new_role where id = uid;
+end $$;
+
+drop policy "profiles: select" on public.profiles;
+create policy "profiles: select" on public.profiles for select to authenticated
+  using (id = (select auth.uid()) or (select public.is_owner()));
