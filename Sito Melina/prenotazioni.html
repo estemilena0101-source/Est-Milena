@@ -235,19 +235,6 @@ const pre=SERVIZI.find(s=>s.id===q);if(pre)sel=[pre];
 drawSvc();drawSlots();update();
 if(sel.length){cat=sel[0].cat;drawCats();drawSvc();setTimeout(()=>$('s2').scrollIntoView({behavior:'smooth',block:'center'}),400)}
 
-// account facoltativo: se sei connessa/o i dati si compilano da soli
-const f0=$('bookForm');
-DB.me().then(me=>{
-if(!me){
-  $('s3').querySelector('h3').insertAdjacentHTML('afterend',`<p class="hint" style="margin:-8px 0 18px">Hai un account? <a href="account.html?next=prenota" style="color:var(--fucsia)">Accedi</a> per ritrovare le tue prenotazioni. Altrimenti compila pure i dati qui sotto.</p>`);
-  return;
-}
-if(me.role==='cliente'){
-  f0.nome.value=me.name;f0.tel.value=me.tel||'';f0.email.value=me.email||'';
-  $('s3').querySelector('h3').insertAdjacentHTML('afterend',`<p class="hint" style="margin:-8px 0 18px">Prenoti come <b>${DB.esc(me.name)}</b> · <a href="account.html" style="color:var(--fucsia)">il tuo account</a></p>`);
-}
-});
-
 // invio: salva la prenotazione; se lo slot nel frattempo è stato preso lo segnala
 $('bookForm').addEventListener('submit',async e=>{
   e.preventDefault();

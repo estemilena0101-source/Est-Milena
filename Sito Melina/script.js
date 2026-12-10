@@ -12,7 +12,7 @@ document.body.insertAdjacentHTML('afterbegin',`
   <button class="burger" id="bg" aria-label="Menu"><span></span><span></span><span></span></button>
   <ul class="menu" id="mn">
     ${pages.map(([h,t])=>`<li><a href="${h}" class="${h===cur?'active':''}">${t}</a></li>`).join('')}
-    <li><a href="account.html" class="btn sm outline" id="navAcc">Accedi</a></li>
+    <li id="liAcc" hidden><a href="account.html" class="btn sm outline" id="navAcc">Accedi</a></li>
     <li><a href="prenotazioni.html" class="btn sm">Prenota ora</a></li>
   </ul>
 </div></header>`);
@@ -33,10 +33,14 @@ document.body.insertAdjacentHTML('beforeend',`
 // slide automatica del mini riquadro prima/dopo
 (function(){const im=document.querySelectorAll(".ba-mini img");if(im.length<2)return;let i=0;setInterval(()=>{im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},2800)})();
 
-// Menu: se sei connessa/o il pulsante mostra il nome (promemoria scritto da data.js al login)
+// Menu: "Accedi" compare solo sui dispositivi dei gestori.
+// Si attiva aprendo il sito con ?staff (una volta sola), si spegne con ?staff=off
 try{
+  const q=new URLSearchParams(location.search);
+  if(q.has('staff')){q.get('staff')==='off'?localStorage.removeItem('este_staff'):localStorage.setItem('este_staff','1')}
   const n=JSON.parse(localStorage.getItem("este_nav")||"null"),a=document.getElementById("navAcc");
-  if(n){a.textContent=(n.role==="admin"?"":"")+n.name;if(n.role==="admin")a.href="admin.html"}
+  if(n&&n.role==="admin"){localStorage.setItem('este_staff','1');a.textContent=n.name;a.href="admin.html"}
+  document.getElementById('liAcc').hidden=!localStorage.getItem('este_staff');
 }catch(e){}
 
 const hd=document.getElementById('hd'),bg=document.getElementById('bg'),mn=document.getElementById('mn');
