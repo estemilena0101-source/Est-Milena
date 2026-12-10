@@ -5,7 +5,7 @@
   --crema:#f4ecd8;       /* testo / card */
   --oro:#dcb55a;         /* colore principale */
   --oro-2:#efd08a;
-  --verde:#2e5b46;       /* secondario */
+  --verde:#8a6a22;       /* secondario: oro scuro (niente verde) */
   --ink:#3a2e20;         /* testo su card crema */
   --muted:#c2b48f;
   --linea:rgba(220,181,90,.28);
@@ -25,7 +25,7 @@
   --r:20px;
 }
 /* pagine funzionali (prenotazioni, account, admin): stessa palette ma fondo crema leggibile */
-body.light{--fucsia:var(--verde);--fucsia-2:#3d7459;--rosa:#b8903a;--rosa-chiaro:#e6dcc0;--cipria:#f4ecd8;--prugna:#2a2116;--testo:#3a2e20;--grad:linear-gradient(135deg,#3d7459 0%,#2e5b46 60%,#214635 100%);--grad-soft:linear-gradient(135deg,#f4ecd8 0%,#eadfc0 100%);--ombra:0 18px 50px rgba(46,91,70,.2);
+body.light{--fucsia:var(--verde);--fucsia-2:#b8903a;--rosa:#b8903a;--rosa-chiaro:#e6dcc0;--cipria:#f4ecd8;--prugna:#2a2116;--testo:#3a2e20;--grad:linear-gradient(135deg,#efd08a 0%,#dcb55a 55%,#b8903a 100%);--grad-soft:linear-gradient(135deg,#f4ecd8 0%,#eadfc0 100%);--ombra:0 18px 50px rgba(138,106,34,.2);
   background:#f4ecd8;color:var(--ink)}
 body.light .page-head{background:linear-gradient(180deg,#1f1a13,#2a2217);--fucsia:var(--oro);--prugna:var(--crema)}
 body.light .page-head h1{color:var(--crema)}
@@ -76,8 +76,8 @@ header.scrolled{background:rgba(31,26,19,.9);backdrop-filter:blur(14px);box-shad
 .btn.outline{background:transparent;color:var(--oro)!important;border:1.5px solid var(--oro);box-shadow:none}
 .btn.outline:hover{background:var(--oro);color:#2a2116!important}
 .btn.sm{padding:10px 22px;font-size:.74rem}
-body.light .btn{background:var(--verde);color:#fff!important;box-shadow:0 10px 28px rgba(46,91,70,.3)}
-body.light .btn:hover{background:#3d7459}
+body.light .btn{background:var(--verde);color:#fff!important;box-shadow:0 10px 28px rgba(138,106,34,.3)}
+body.light .btn:hover{background:#efd08a}
 body.light .btn.outline{background:transparent;color:var(--verde)!important;border-color:var(--verde)}
 body.light .btn.outline:hover{background:var(--verde);color:#fff!important}
 body.light header:not(.scrolled) .btn.outline{color:var(--oro)!important;border-color:var(--oro)}
@@ -124,9 +124,9 @@ body.light header .btn:not(.outline){background:var(--oro);color:#2a2116!importa
 .price{display:inline-block;margin-top:14px;font-weight:600;color:var(--verde)}
 .soft{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 16%,var(--bg-2) 84%,var(--bg) 100%)}
 .svc .card{padding:44px 30px 34px;text-align:left}
-.svc .card .num{position:absolute;top:16px;right:24px;font-family:'Cormorant Garamond',serif;font-size:3.4rem;font-weight:600;line-height:1;color:rgba(46,91,70,.16);transition:.4s}
+.svc .card .num{position:absolute;top:16px;right:24px;font-family:'Cormorant Garamond',serif;font-size:3.4rem;font-weight:600;line-height:1;color:rgba(138,106,34,.16);transition:.4s}
 .svc .card:hover .icon{transform:rotate(-8deg) scale(1.08)}
-.svc .card:hover .num{color:rgba(46,91,70,.4)}
+.svc .card:hover .num{color:rgba(138,106,34,.4)}
 .svc .card .icon{transition:.4s}
 .svc .card .price{display:inline-flex;align-items:center;gap:6px}
 .svc .card .price::after{content:"→";transition:.3s}
@@ -220,7 +220,7 @@ form{background:var(--crema);color:var(--ink);border-radius:var(--r);padding:40p
 .field{margin-bottom:18px}
 label{display:block;font-size:.8rem;font-weight:600;color:#2a2116;margin-bottom:6px;letter-spacing:.5px}
 input,select,textarea{width:100%;padding:13px 16px;border:1.5px solid #dccfae;border-radius:12px;font-family:inherit;font-size:.95rem;color:var(--ink);background:#fbf7ec;transition:.3s}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--verde);background:#fff;box-shadow:0 0 0 4px rgba(46,91,70,.15)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--verde);background:#fff;box-shadow:0 0 0 4px rgba(138,106,34,.15)}
 textarea{resize:vertical;min-height:100px}
 .ok{display:none;text-align:center;padding:30px 10px}
 .ok .big{font-size:4rem}
@@ -376,3 +376,10 @@ html.fonts-ready .hero h1.hero-logo{opacity:1}
 .page-head h1 .este{color:var(--oro)}
 /* Nelle frasi resta "Estè" in minuscolo: maiuscolo solo il logo */
 .este{text-transform:none}
+
+/* ===== Niente verde: solo i colori principali (scuro, oro, crema) ===== */
+.band{background:linear-gradient(180deg,var(--bg) 0,#33281a 110px,#33281a calc(100% - 110px),#14100b 100%)}
+.item .p em,body.light .btn:not(.outline),body.light .tab.on{background:var(--oro)!important;color:#2a2116!important}
+body.light .btn.outline:hover{color:#2a2116!important}
+.icon,.visual,.info-box{background:#2a2217}
+.steps .step:hover .dot,.float-social a:hover{background:#b8903a}
