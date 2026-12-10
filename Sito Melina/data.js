@@ -165,6 +165,8 @@ function makeSupa(){
   const redirectTo=()=>/^https?:/.test(location.protocol)?{emailRedirectTo:new URL('account.html',location.href).href}:{};
   const isAdminName=n=>!!(window.ESTE_ADMIN_EMAILS||{})[n.trim().toLowerCase()];
   const adminEmail=n=>((window.ESTE_ADMIN_EMAILS||{})[n.trim().toLowerCase()]||'').toLowerCase();
+  /* il nome scritto nel gestionale vale come nome utente (funzione admin_login_email in Supabase) */
+  const emailDaNome=async n=>{if(!n.trim()||n.includes('@'))return'';const{data}=await sb.rpc('admin_login_email',{n:n.trim()});return(data||'').toLowerCase()};
 
   async function profile(user){
     const {data}=await sb.from('profiles').select('nome,tel,email,role').eq('id',user.id).maybeSingle();
@@ -223,7 +225,7 @@ function makeSupa(){
     },
     async confirmUser(id){return err((await sb.rpc('admin_confirm_user',{uid:id})).error)},
     async resetPassword(id){
-      const email=isAdminName(id)?adminEmail(id):id.trim().toLowerCase();
+      const email=await emailDaNome(id)||(isAdminName(id)?adminEmail(id):id.trim().toLowerCase());
       const {error}=await sb.auth.resetPasswordForEmail(email,redirectTo().emailRedirectTo?{redirectTo:redirectTo().emailRedirectTo}:{});
       return error?{error:/rate|seconds|limit/i.test(error.message)?'Troppe richieste: riprova tra qualche minuto':error.message}:{};
     },
@@ -243,8 +245,9 @@ function makeSupa(){
       return p;
     },
     async signIn(id,pw){
-      const isAdm=isAdminName(id);
-      const {data,error}=await sb.auth.signInWithPassword({email:isAdm?adminEmail(id):id.trim().toLowerCase(),password:pw});
+      const daNome=await emailDaNome(id);
+      const isAdm=!!daNome||isAdminName(id);
+      const {data,error}=await sb.auth.signInWithPassword({email:daNome||(isAdm?adminEmail(id):id.trim().toLowerCase()),password:pw});
       if(error&&/not confirmed/i.test(error.message))return{error:'Email non ancora confermata. Controlla la posta (anche lo spam) oppure reinvia la mail di conferma.',unconfirmed:true};
       if(error)return{error:(/invalid login/i.test(error.message)?'Credenziali errate (email o password non corrispondono a un account Supabase)':'Errore di accesso: '+error.message)};
       const p=await profile(data.user);

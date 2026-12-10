@@ -94,3 +94,13 @@ create policy "bookings: insert ospite" on public.bookings for insert to anon
   with check (stato = 'in attesa' and user_id is null
               and length(trim(nome)) between 2 and 80 and length(trim(tel)) between 6 and 25
               and data >= current_date);
+
+-- Accesso col nome: restituisce l'email SOLO se esiste un unico admin con quel nome.
+create or replace function public.admin_login_email(n text)
+returns text language sql stable security definer set search_path = '' as $$
+  select case when count(*) = 1 then min(email) end
+  from public.profiles
+  where role = 'admin' and lower(btrim(nome)) = lower(btrim(n));
+$$;
+revoke all on function public.admin_login_email(text) from public;
+grant execute on function public.admin_login_email(text) to anon, authenticated;
