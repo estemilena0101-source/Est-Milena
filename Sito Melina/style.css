@@ -368,3 +368,9 @@ html.fonts-ready .hero h1.hero-logo{opacity:1}
 
 /* Parole con la z: il corsivo calligrafico la faceva sembrare una g */
 .page-head h1 em.chiara,.sec-head h2 em.chiara{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:1.05em}
+
+/* ===== Tutte le scritte Estè con il carattere del logo (Helvetica grassetto) ===== */
+@font-face{font-family:"EsteLogo";src:url("assets/font/texgyreheros-bold.otf") format("opentype");font-weight:100 900;font-display:block}
+.este,.logo,.hero h1.hero-logo{font-family:"EsteLogo",Helvetica,Arial,sans-serif;font-style:normal;font-weight:700;text-transform:uppercase}
+.logo span{font-weight:600}
+.page-head h1 .este{color:var(--oro)}

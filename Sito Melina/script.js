@@ -25,9 +25,9 @@ document.body.insertAdjacentHTML('beforeend',`
       <div class="social"><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${igSvg}</a><a href="${FB}" target="_blank" rel="noopener" aria-label="Facebook">${fbSvg}</a></div></div>
     <div><h4>Menu</h4><ul>${pages.map(([h,t])=>`<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="prenotazioni.html">Prenotazioni</a></li></ul></div>
     <div><h4>Orari</h4><ul><li>Lun – Ven: 9:00 – 19:00</li><li>Sabato: 9:00 – 17:00</li><li>Domenica: chiuso</li></ul></div>
-    <div><h4>Seguici</h4><ul><li><a href="${IG}" target="_blank" rel="noopener">Instagram @estemelinaconforto</a></li><li><a href="${FB}" target="_blank" rel="noopener">Facebook Estè</a></li></ul></div>
+    <div><h4>Seguici</h4><ul><li><a href="${IG}" target="_blank" rel="noopener">Instagram @estemelinaconforto</a></li><li><a href="${FB}" target="_blank" rel="noopener">Facebook <span class="este">Estè</span></a></li></ul></div>
   </div>
-  <div class="copy">© ${new Date().getFullYear()} Estè Centro Estetico · Tutti i diritti riservati</div>
+  <div class="copy">© ${new Date().getFullYear()} <span class="este">Estè</span> Centro Estetico · Tutti i diritti riservati</div>
 </div></footer>
 <div class="float-social"><a class="ig" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${igSvg}</a><a class="fb" href="${FB}" target="_blank" rel="noopener" aria-label="Facebook">${fbSvg}</a></div>${/dimagrimento\.html/.test(location.pathname)?"":`<a class="ba-mini" href="dimagrimento.html" aria-label="Risultati dimagrimento: prima e dopo"><span class="ba-mini-tag">Prima &amp; Dopo</span><img class="on" src="assets/risultati/ba-1.jpg" alt="Prima e dopo Estè" loading="lazy"><img src="assets/risultati/ba-5.jpg" alt="Prima e dopo Estè" loading="lazy"><img src="assets/risultati/ba-6.jpg" alt="Prima e dopo Estè" loading="lazy"><img src="assets/risultati/ba-8.jpg" alt="Prima e dopo Estè" loading="lazy"></a>`}`);
 // slide automatica del mini riquadro prima/dopo
