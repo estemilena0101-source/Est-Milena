@@ -10,11 +10,17 @@
 </head>
 <body>
 
-<div class="page-head">
+<div class="page-head dima-head">
+  <div class="tri" aria-hidden="true">
+    <div><video muted loop playsinline preload="none" poster="assets/video/dima-1.jpg" data-src="assets/video/dima-1.mp4"></video></div>
+    <div><video muted loop playsinline preload="none" poster="assets/video/dima-2.jpg" data-src="assets/video/dima-2.mp4"></video></div>
+    <div><video muted loop playsinline preload="none" poster="assets/video/dima-3.jpg" data-src="assets/video/dima-3.mp4"></video></div>
+  </div>
   <div class="container">
     <span class="tag">Dimagrimento</span>
     <h1>Prima e <em>dopo</em></h1>
     <p>Percorsi di dimagrimento personalizzati: guarda i risultati reali dei nostri clienti.</p>
+    <a href="prenotazioni.html" class="btn">Prenota il tuo percorso</a>
   </div>
 </div>
 
@@ -72,6 +78,24 @@
   </div>
 </section>
 
+<script>
+// sfondo a tre video: carica solo quelli visibili e li ferma quando non si vedono
+(function(){
+  const head=document.querySelector('.dima-head'),vids=[...head.querySelectorAll('video')];
+  const fermo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let inVista=true;
+  function aggiorna(){
+    vids.forEach(v=>{
+      const visibile=v.parentNode.offsetParent!==null;
+      if(fermo||!visibile||!inVista){v.pause();return}
+      if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('on'),{once:true})}
+      v.play().catch(()=>{});
+    });
+  }
+  new IntersectionObserver(e=>{inVista=e[0].isIntersecting;aggiorna()}).observe(head);
+  addEventListener('resize',aggiorna);aggiorna();
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
