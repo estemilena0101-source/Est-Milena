@@ -412,3 +412,17 @@ body.light .btn.outline:hover{color:#2a2116!important}
   .dima .ba-section .container{padding-left:34px;padding-right:34px}
 }
 @media(prefers-reduced-motion:reduce){.dima .tri video,.dima-head .container{animation:none}}
+
+/* ===== Foto ingrandita: frecce trasparenti per scorrere ===== */
+.lightbox{cursor:default;touch-action:pinch-zoom}
+.lightbox img{opacity:0;transition:opacity .28s ease}
+.lightbox img.on{opacity:1}
+.lightbox .lb-nav{top:50%;right:auto;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(20,16,11,.35);border:1px solid rgba(220,181,90,.55);backdrop-filter:blur(4px);transition:background .25s,border-color .25s}
+.lightbox .lb-nav svg{width:24px;height:24px;fill:none;stroke:var(--crema);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lightbox .lb-nav:hover{background:rgba(220,181,90,.9);border-color:var(--oro)}
+.lightbox .lb-nav:hover svg{stroke:#2a2116}
+.lightbox .lb-prev{left:max(12px,calc(50% - 540px))}
+.lightbox .lb-next{right:max(12px,calc(50% - 540px))}
+.lightbox .lb-conta{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--crema);opacity:.75;font-size:.82rem;letter-spacing:3px;pointer-events:none}
+.lightbox.sola .lb-nav,.lightbox.sola .lb-conta{display:none}
+@media(max-width:700px){.lightbox{padding:10px}.lightbox .lb-nav{width:44px;height:44px}.lightbox .lb-prev{left:8px}.lightbox .lb-next{right:8px}}
