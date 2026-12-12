@@ -463,3 +463,4 @@ body.light .btn.outline:hover{color:#2a2116!important}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;margin:14px 0}
 .consent input{width:auto;margin-top:4px;flex:none}
 .consent a{text-decoration:underline}
+.todo-f{background:#fff3c4;color:#2a2116;padding:0 4px;border-radius:4px}
