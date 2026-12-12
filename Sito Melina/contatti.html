@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contatti – Estè Centro Estetico</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,6 +39,7 @@
           <div class="field"><label>Email</label><input name="email" type="email" required></div>
         </div>
         <div class="field"><label>Messaggio</label><textarea name="msg" required placeholder="Come possiamo aiutarti?"></textarea></div>
+        <label class="consent"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per gestire la richiesta.</span></label>
         <button class="btn" type="submit" style="width:100%">Invia messaggio</button>
       </form>
       <div class="ok" id="ok">
